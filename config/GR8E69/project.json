@@ -2639,7 +2639,15 @@
     "block_base_destructor.json",
     "interface_refs.json",
     "gc_driver_find.json",
-    "message_slot.json"
+    "message_slot.json",
+    "base_interface_destructor.json",
+    "gc_message_delivery.json",
+    "wildcard.json",
+    "device_destructor.json",
+    "ustr.json",
+    "codec_destructor.json",
+    "interface_constructor.json",
+    "device_constructor.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

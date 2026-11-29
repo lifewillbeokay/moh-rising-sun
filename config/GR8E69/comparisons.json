@@ -165,6 +165,14 @@
     "comparisons/message_options.json",
     "comparisons/gc_driver_open.json",
     "comparisons/gc_driver_lifecycle.json",
-    "comparisons/block_calculator_destructor.json"
+    "comparisons/block_calculator_destructor.json",
+    "comparisons/interface_lifecycle.json",
+    "comparisons/gc_interface_constructor.json",
+    "comparisons/device_constructors.json",
+    "comparisons/device_init.json",
+    "comparisons/real_exit_callbacks.json",
+    "comparisons/cpu_detect.json",
+    "comparisons/ipad_restore.json",
+    "comparisons/gc_interface_find.json"
   ]
 }

@@ -42,6 +42,33 @@ def object_record(symbol):
     return name, symbol["address"], symbol["size"], symbol["binding"]
 
 
+def small_bss_guard(elf, section, unit):
+    """Recover one SN guard extent from its dedicated four-byte native section.
+
+    NgcAs 3.8.1 drops .size on this compiler-generated NOTYPE label. This
+    opt-in handles only a single local initialization guard occupying the whole
+    .sbss section, not arbitrary unsized labels. inspect_unit still requires an
+    independently sized, file-scoped original object with the same identity.
+    No native object or linked symbol is changed.
+    """
+    symbols = [s for s in elf.symbols() if s['section'] == section['index']
+               and s['name'] and s['type'] != 3]
+    if (unit.get('standalone_small_bss_guard') is not True
+            or unit.get('compiler_family', 'ProDG') != 'ProDG'
+            or unit.get('compiler_version') != '3.8.1'
+            or section['name'] != '.sbss' or section['type'] != 8
+            or section['flags'] != 3 or section['size'] != 4
+            or section['alignment'] != 4 or section['address'] % 4
+            or len(symbols) != 1):
+        raise ValueError('Invalid standalone small-BSS guard section')
+    symbol = symbols[0]
+    if (symbol['binding'] != 0 or symbol['type'] != 0
+            or symbol['address'] != section['address'] or symbol['size'] not in (0, 4)
+            or not re.fullmatch(r'_\.tmp_\d+\.\d+', symbol['name'])):
+        raise ValueError('Invalid standalone small-BSS guard symbol')
+    return object_record(dict(symbol, size=4))
+
+
 def target_section(section):
     """Permit read-only subsections and named native SN vtables, never code/BSS."""
     name = section["name"]
@@ -87,6 +114,12 @@ def validate_units(original, units):
                 raise ValueError("Original source-file record differs")
         if unit["category"] not in ("reconstructed_game", "restored_library"):
             raise ValueError("Unknown source category")
+        guard = unit.get('standalone_small_bss_guard', False)
+        if (not isinstance(guard, bool) or (guard and
+                (not unit.get('original_file') or file_index is None
+                 or len([s for s in unit['sections'] if s['name'] == '.sbss'
+                         and s.get('type') == 8 and s['size'] == 4]) != 1))):
+            raise ValueError('Standalone small-BSS guard requires scoped four-byte storage')
         retain_functions = unit.get("retain_function_symbols", False)
         if not isinstance(retain_functions, bool) or (retain_functions and not unit["strip_unused"]):
             raise ValueError("Function-symbol retention requires native unused-code stripping")
@@ -168,6 +201,8 @@ def validate_object(obj, unit):
         actual = output[section["name"]]
         if actual["type"] != section.get("type", 1) or (section["name"] != ".text" and actual["size"] != section["size"]):
             raise ValueError("Compiler data layout differs from manifest")
+        if unit.get('standalone_small_bss_guard') and section['name'] == '.sbss':
+            small_bss_guard(obj, actual, unit)
         if section["name"].startswith(".gnu.linkonce.d."):
             obj_symbol = check_vtable_storage(obj, section, 0, (2,))
             if actual["flags"] != 3 or obj_symbol["section"] != actual["index"]:
@@ -243,7 +278,8 @@ def inspect_unit(original, linked, unit):
             # Zeroes alone cannot verify BSS ownership. Require the original
             # named objects, sizes and addresses, scoped by source-file symbols.
             # SN .lcomm records retain a size but use STT_NOTYPE, including in
-            # the original executable. Zero-size labels never establish storage.
+            # the original executable. Unsized labels do not establish storage,
+            # except the explicitly checked standalone SN initialization guard.
             storage_types = (0, 1) if unit.get("compiler_family", "ProDG") == "ProDG" else (1,)
             original_objects, file_name, file_index = [], None, None
             for index, symbol in enumerate(original.symbols()):
@@ -263,6 +299,8 @@ def inspect_unit(original, linked, unit):
             actual_objects = [object_record(s)
                               for s in linked.symbols() if s["type"] in storage_types and s["size"]
                               and s["section"] == section["index"]]
+            if unit.get('standalone_small_bss_guard') and section['name'] == '.sbss':
+                actual_objects = [small_bss_guard(linked, section, unit)]
             if not original_objects or sorted(actual_objects) != sorted(original_objects):
                 raise ValueError(f"BSS object ownership differs: {unit['id']} {section['name']}")
         data = linked.contents(section) if section["type"] != 8 else None

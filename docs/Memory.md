@@ -116,9 +116,10 @@ and partial construction, destruction and `OpenFile`.
 current task to its `UpdateTask*` function under `mMutex` and publishes `mTaskMsg` through `mpNewTaskMsg`. Its
 state is static members named by the symbol table, also `-G8`. The small-data members are `mReadFailed` through
 `mpNewTaskMsg`. The member names of `GCMessage`, `MessageTimer` and `TaskManager`, and `GCMessage::Reset`, are
-inferred; the code writes `Clear`'s fields inline where the constructor calls `Clear` out of line. Not
-reconstructed: the constructor (one extra saved register for the high half of `mFindResult`'s address),
-`GetMessage` and its `__tcf_0` (a function-local static with a destructor) and the file's static initializer.
+inferred; the code writes `Clear`'s fields inline where the constructor calls `Clear` out of line.
+The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds the constructor
+as a measured partial and exact `GetMessage` with its static object and cleanup callback.
+The file-level static initializer remains original.
 
 Public calls (`public.cpp`, `RealmcPublic.h`) take `mMutex`, set up a static task and hand it to its manager's
 `StartTask`. Verified: the task's fields from `GcTask::Init` and each class's `Clear`, `TaskManager`'s stack, the file
@@ -127,8 +128,10 @@ original concrete task classes. The [card-task batch](research/card-tasks.md) ma
 `EndTask`, `TrcSingletonAssert` and the public TRC card queries as measured partials.
 The [driver/localization follow-up](research/card-support.md) adds exact wide `GetCardName`
 wrappers and `GCMessage`, `BlockCalculator` and `DeviceDriver` base destructors,
-plus the partial derived `BlockCalculatorImp` destructor. `BaseInterface` destruction
-and unowned interface tables remain original dependencies.
+plus the partial derived `BlockCalculatorImp` destructor.
+The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds exact
+`BaseInterface` destruction and its complete table; unowned derived interface tables
+remain original dependencies.
 
 ## Realmc allocation callbacks and card tasks
 

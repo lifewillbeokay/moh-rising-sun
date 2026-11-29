@@ -106,6 +106,20 @@ range, complete named function coverage and **exact generated data**. Code size
 may differ, provided all retained code is accounted for. Unchanged linked context
 must retain its original addresses and bytes; a size change that moves that
 context fails until the source is split into an independently evidenced fragment.
+BSS comparisons retain NOBITS sections and must match complete original object
+names, bindings, addresses, sizes and source-file ownership. Diagnostic wrappers
+preserve those sections and symbols; BSS is never represented as initialized data
+or credited as code.
+
+ProDG 3.8.1 drops the size metadata on a compiler-generated small-data guard.
+The explicit `standalone_small_bss_guard` manifest option permits exactly one
+local `_.tmp_<index>.<suffix>` NOTYPE guard occupying a complete, four-byte,
+four-aligned `.sbss` section. Both native object and native link are checked.
+Its extent comes from that dedicated section, then must match an independently
+sized original guard in the pinned source-file record; the guard index remains
+significant. Other unsized labels, aliases, layouts and profiles are rejected.
+This does not rewrite native symbols or waive original ownership checks.
+
 Data/BSS mismatches, unknown dependencies or unplaced output require further
 reconstruction or a separately reviewed tooling extension. They cannot be waived
 as partial matches. Comparison units cannot overlap each other or borrow another
