@@ -132,3 +132,7 @@ partials, with original/native PowerPC state-transition tests.
 The [card driver and localization follow-up](card-support.md) adds 21 functions
 beneath those handlers: file enumeration/opening, locale formatting, prompt options,
 reference counts and object lifecycle, with 15 exact functions and six partials.
+
+The [card interface lifecycle and REAL follow-up](card-interface-lifecycle.md) adds
+20 functions for startup, message delivery, searches, device lifecycle and related
+platform helpers, with explicit static-storage verification and behavioral checks.

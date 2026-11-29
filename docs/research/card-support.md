@@ -183,3 +183,7 @@ interface constructor and GetMessage remain connected targets. Locale/message
 formatting now has independently tested implementations available for deeper
 save-flow integration checks. Matching the six maintained partials remains
 separate work; their body sizes and generated data are already accounted for.
+
+The [interface lifecycle continuation](card-interface-lifecycle.md) now reconstructs
+the interface constructor, Find and GetMessage, including complete local static
+object/guard ownership. The file-level static initializer remains future work.

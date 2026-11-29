@@ -116,6 +116,20 @@ def function_bytes(elf, function):
     return elf.contents(section)[offset:offset + function["size"]]
 
 
+def wrapper_symbols(elf, section):
+    return [f for f in elf.symbols() if f['section'] == section['index'] and f['name']
+            and ((f['type'] in (1, 2) and f['size'])
+                 or (section['type'] == 8 and f['type'] == 0))]
+
+
+def symbol_assembly(symbol, section_name, offset):
+    name = symbol['name']
+    kind = {0: 'notype', 1: 'object', 2: 'function'}[symbol['type']]
+    binding = {0: 'local', 1: 'global', 2: 'weak'}[symbol['binding']]
+    return [f'.{binding} {name}', f'.type {name},@{kind}',
+            f'.set {name},{section_name}+{offset}', f'.size {name},{symbol["size"]}']
+
+
 def write_target(original, unit, work, tools):
     """Wrap complete unchanged target ranges with their original function symbols.
 
@@ -127,12 +141,19 @@ def write_target(original, unit, work, tools):
     assembly, script = [], ["SECTIONS {"]
     for i, section in enumerate(unit["sections"]):
         original_section = next(s for s in original.sections if s["name"] == target_section(section))
-        if original_section["type"] != 1:
-            raise ValueError("Comparison BSS is not supported")
+        if original_section["type"] not in (1, 8):
+            raise ValueError("Unsupported comparison storage type")
         offset = int(section["address"], 16) - original_section["address"]
-        (work / f"target-{i}.bin").write_bytes(original.contents(original_section)[offset:offset + section["size"]])
         flags = 'a' + ('w' if original_section['flags'] & 1 else '') + ('x' if original_section['flags'] & 4 else '')
-        assembly += [f'.section {section["name"]},"{flags}",@progbits', f'.incbin "target-{i}.bin"']
+        if original_section['type'] == 8:
+            assembly += [f'.section {section["name"]},"{flags}",@nobits', '.balign 4', f'.space {section["size"]}']
+            for symbol in wrapper_symbols(original, original_section):
+                relative = symbol['address'] - int(section['address'], 16)
+                if 0 <= relative < section['size']:
+                    assembly += symbol_assembly(symbol, section['name'], relative)
+        else:
+            (work / f"target-{i}.bin").write_bytes(original.contents(original_section)[offset:offset + section["size"]])
+            assembly += [f'.section {section["name"]},"{flags}",@progbits', f'.incbin "target-{i}.bin"']
         script.append(f'{section["name"]} {section["address"]} : {{ *({section["name"]}) }}')
         if section["name"].startswith('.gnu.linkonce.d.'):
             name = section['name'].removeprefix('.gnu.linkonce.d.')
@@ -163,27 +184,28 @@ def write_diff_object(linked, work, tools):
     from project_build import allocated
     assembly = []
     for i, section in enumerate(allocated(linked)):
-        (work/f'diff-{i}.bin').write_bytes(linked.contents(section))
         flags = 'a' + ('w' if section['flags'] & 1 else '') + ('x' if section['flags'] & 4 else '')
-        assembly += [f'.section {section["name"]},"{flags}",@progbits', f'.incbin "diff-{i}.bin"']
-        for f in linked.symbols():
-            if f['section'] == section['index'] and f['type'] in (1, 2) and f['size']:
-                name = f['name']
-                assembly += [f'.{"global" if f["binding"] == 1 else "weak" if f["binding"] == 2 else "local"} {name}',
-                             f'.type {name},@{"function" if f["type"] == 2 else "object"}',
-                             f'.set {name},{section["name"]}+{f["address"]-section["address"]}',
-                             f'.size {name},{f["size"]}']
+        if section['type'] == 8:
+            assembly += [f'.section {section["name"]},"{flags}",@nobits',
+                         f'.balign {section["alignment"]}', f'.space {section["size"]}']
+        else:
+            (work/f'diff-{i}.bin').write_bytes(linked.contents(section))
+            assembly += [f'.section {section["name"]},"{flags}",@progbits', f'.incbin "diff-{i}.bin"']
+        for f in wrapper_symbols(linked, section):
+            assembly += symbol_assembly(f, section['name'], f['address']-section['address'])
     (work/'diff-base.s').write_text('\n'.join(assembly)+'\n')
     run([tools/'powerpc-eabi-as', 'diff-base.s', '-o', 'diff-base.o'], work, work/'diff-assemble.log')
     obj = Elf32((work/'diff-base.o').read_bytes())
     for section in allocated(linked):
         actual = next(s for s in allocated(obj) if s['name'] == section['name'])
-        if obj.contents(actual) != linked.contents(section):
+        if (actual['type'], actual['flags'], actual['size']) != (section['type'], section['flags'], section['size']):
+            raise ValueError("Diff wrapper changed native storage")
+        if section['type'] != 8 and obj.contents(actual) != linked.contents(section):
             raise ValueError("Diff wrapper changed native bytes")
         before = sorted((f['name'], f['address']-section['address'], f['size'], f['type'], f['binding'])
-                        for f in linked.symbols() if f['section'] == section['index'] and f['type'] in (1, 2) and f['size'])
+                        for f in wrapper_symbols(linked, section))
         after = sorted((f['name'], f['address'], f['size'], f['type'], f['binding'])
-                       for f in obj.symbols() if f['section'] == actual['index'] and f['type'] in (1, 2) and f['size'])
+                       for f in wrapper_symbols(obj, actual))
         if before != after:
             raise ValueError("Diff wrapper changed native symbols")
 
@@ -208,6 +230,10 @@ def inspect_comparison(original, obj, linked, unit):
     blobs = inspect_unit(original, linked, native)
     for blob in blobs:
         if blob['section'] != '.text':
+            if blob['type'] == 8:
+                # inspect_unit checked complete native extents and independently
+                # named/scoped original BSS objects. There are no file bytes.
+                continue
             target = next(s for s in original.sections if s['name'] == blob['section'])
             offset = blob['address'] - target['address']
             if blob['type'] != 1 or blob['data'] != original.contents(target)[offset:offset+blob['size']]:
