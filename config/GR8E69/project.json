@@ -2628,7 +2628,18 @@
     "gc_task_seek.json",
     "mc_block_calculator.json",
     "mc_block_result.json",
-    "mc_memvectors.json"
+    "mc_memvectors.json",
+    "locale_lifecycle.json",
+    "locale_file.json",
+    "locale_length.json",
+    "message_destructor.json",
+    "card_names.json",
+    "device_driver_destructor.json",
+    "block_calculator_constructor.json",
+    "block_base_destructor.json",
+    "interface_refs.json",
+    "gc_driver_find.json",
+    "message_slot.json"
   ],
   "progress": {
     "metric": "matching reconstructed or restored code bytes / all allocated executable section bytes",

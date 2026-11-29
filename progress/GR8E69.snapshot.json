@@ -1371,13 +1371,21 @@
       "src/matrix/vector.cpp": "3b10137c31cbb0c367c98b151c79e6f730d8308a23f48e4e17fb7f802c995a5a",
       "src/matrix/vector_dot.cpp": "cb4baa174ae4153fdd4a7f95d54642772e3dc8003ea1cd570932f3d8dad5029a",
       "src/memory/memstack.cpp": "e472593fd57e5103524803aa1e7575b48df0a39a12c3c0d23571762ef21d7a0e",
+      "src/memorycard/block_base_destructor.cpp": "ad64cddcaec502200344eb6b56db516d8a36f6fedb7e77fc5d49dc3a8493dd1a",
+      "src/memorycard/block_calculator_constructor.cpp": "8922389b6b1bacdc76de567774a668e9ce94f6c772dded916313378219b1d53e",
+      "src/memorycard/block_calculator_destructor.cpp": "fbd321e5f81ec36a9400352bac2d05b039c20ba982168bfd2c5851ea486ee877",
+      "src/memorycard/card_names.cpp": "351e7df2a6ff00099809319649bdf8aac3110a8c655e91865fa51779c50c5fc2",
+      "src/memorycard/device_driver_destructor.cpp": "4ff5ba8938b7c9f7250a9beae9f2ddc5cbb3ab2b3733d75e28879a0888e569a1",
       "src/memorycard/file_descriptor_clear.cpp": "47eb051dac3c31fea5dc8a3da15f77065112593e0afee76e5bc84faa30139e68",
       "src/memorycard/file_descriptor_init.cpp": "7910f956f1bbc7f3547c5101814bdd053277044d88a324516bcb3db44b96d768",
       "src/memorycard/gc_driver_bio.cpp": "74d811024f98397854ad1718e5877d0d48580092235dd9e2fd040f8d8dfee0e2",
       "src/memorycard/gc_driver_create_verify.cpp": "9895f2616cc197f4ff632035fc06f24986718d87ca12f4aa05497337e45331ec",
       "src/memorycard/gc_driver_files.cpp": "f1831fe8c01ac1ba4d921852af4515a6056e14e4a0adb6722d601f36dd6864ff",
+      "src/memorycard/gc_driver_find.cpp": "2b38e8063c220f1761b042d5f7a2359d05839d6d4b18c9e10ce42665fe6b8c00",
       "src/memorycard/gc_driver_header.cpp": "d37293ecdd3e997c6b2d7e5e1d1f59f5007f2259c3ed1b40854675cc43492f17",
+      "src/memorycard/gc_driver_lifecycle.cpp": "5546ceaf05407bd64d6e199820ab5e28d6d596a3a4ccf6fcaf0cd099428c6abc",
       "src/memorycard/gc_driver_mount.cpp": "958b9c1f21bdc9cf45fbef2a3de9def9c151ac15f1664523bced8f2d5b2f012a",
+      "src/memorycard/gc_driver_open.cpp": "f80361a6c8394ecded37066b21c39d6c68ede10af3b3095b67efa5a468b0da83",
       "src/memorycard/gc_driver_write.cpp": "b0ffbb1ca9320bf97ac5b71a62ca9eb64182743fe9f8acbb2750b399a96b88a7",
       "src/memorycard/gc_interface_access.cpp": "8d6a6684defa6c496531b98b44cbb7dd80362698ff8f014c469910d8ec082551",
       "src/memorycard/gc_interface_create.cpp": "63a2b6c74a211f0f9f2320d664630fd900202547c9ad53fadd36af45c48c8725",
@@ -1397,6 +1405,11 @@
       "src/memorycard/gc_task_unmount.cpp": "e27e045f20724e38ac59db91feceaa78b9a8ad8b694bba9d8c036f139f86a853",
       "src/memorycard/gc_task_write.cpp": "df22570c1d524ac2f25c91d64660f05ad4139c57ed7138d943da9184772d833f",
       "src/memorycard/gc_trc_updates.cpp": "18956088321087a994dc3acdadecbe552bf56d1f83c11820c0a3aea491f75fd4",
+      "src/memorycard/interface_refs.cpp": "cea70e7961b4a0d5d9ca273684d7faff401e4a094a7cf182eee942246f18ff8b",
+      "src/memorycard/locale_file.cpp": "d3e9c710576809dce9bc55f66d45e809312265a3ea6669f111083d725cc603a4",
+      "src/memorycard/locale_length.cpp": "87ba10abbaab8cdeebac18033f2dafd63c913b20e725f259c7dad1c8db6cb316",
+      "src/memorycard/locale_lifecycle.cpp": "e7115d5a3a6ed9e65471676f0783034595c323a8256ccbebd6129409d023cffa",
+      "src/memorycard/locale_string.cpp": "edba02f305a8a711733c4131f3ad8e7e8be843b95d1c5ba0bc4ce48639cc4f8e",
       "src/memorycard/mc_block_calculator.cpp": "6a5112c599e867ff55b025baafc345c50fbc9406913a69117589294d3c60248c",
       "src/memorycard/mc_block_result.cpp": "b3e0a946f6106349fb165468378c49cd208d5646404a3aaf800c9635177cc587",
       "src/memorycard/mc_memvectors.cpp": "b8dffb2ce31b533c5b3b772dc5aceb83fd26e016cad0498d150c10d3f1281803",
@@ -1404,6 +1417,8 @@
       "src/memorycard/mc_task_end.cpp": "bdb7922ed963fdd8287dd9ddd7b7998f2521a90ec25b5f80dd0236dd1aeea32d",
       "src/memorycard/mc_task_singleton.cpp": "cf1f78738a188a637eafb46ac9c1d034f436c697872436940ee0c2578822698e",
       "src/memorycard/message_clear.cpp": "41b782b44a1160f13de78ae478feb1113e58beae895627f74fd72ec7ad538259",
+      "src/memorycard/message_destructor.cpp": "0f9113de6c128109df25e491a4dd74643c3f0569b6278f7ad9ffec6f913eaeb2",
+      "src/memorycard/message_options.cpp": "160159dafdb884a1d60a6bfe2ec3ea338e720c69ef0a639f17959f43a79a930e",
       "src/memorycard/public_calls.cpp": "7c1030dcf2ab2b66caabf8d934bd16dc7531076e3ace1f9934d996b371ae4832",
       "src/memorycard/public_start.cpp": "4a6df3192efef4f410c7bbf9e2c2ec3aea6f31a7fc268c447e87f6881ac62f34",
       "src/memorycard/public_trc_files.cpp": "09f810042a96e58009ba8d056ac31819a5fc8c6f18327d407fc8f0902dcc636f",
@@ -3200,9 +3215,11 @@
       "include/game/PropertyReaders.h": "b071c0e9a64579b83d6d5955914a9a8b2357f7914fa2f21f6c8548f11463b54a",
       "include/game/Rcmp.h": "84df0021ab0c74719fd24cfb9bcde67ef05de94330531dbf718631f5baaec899",
       "include/game/RcmpMadCodec.h": "3972d6a4882777dd85530d267b959c8d5c62439426cd39a7aae9770c01003047",
-      "include/game/RealmcBlockCalculator.h": "08872d0f339ebbf5a70590c31f17b1c62afdee80aaeed8098738699dd9dbc41c",
-      "include/game/RealmcDriver.h": "3fc6e772b881b6d19bdda76f5a6c7b85a91a10269695376c52115ab2c41af9f2",
+      "include/game/RealmcBlockCalculator.h": "0be77d6bad382b0b3615554fa3dbf21371da8e3ad63bb081050bdaa82caacfb6",
+      "include/game/RealmcDriver.h": "65b6ac0a62ff684cb7dfd2d0e42a9f05c08b517aadb136cb3c78058424f53ca1",
+      "include/game/RealmcDriverLifecycle.h": "13e3ad755c5162a83b924013b892678eb63e01ad835d9df6b18ddd30f063e484",
       "include/game/RealmcInterface.h": "943e032701004e66f0adb23c7b235f2174af4bcb0f8900baf18f3133df0a5756",
+      "include/game/RealmcLocale.h": "d0058ebdbd03c82cbb1d25efdd47bccaa65799e37ee380009018af46e66df245",
       "include/game/RealmcPublic.h": "90e9339fcc510af550e5213a18c87a56ed548f0b110fb5fe247de23145fbd7da",
       "include/game/RealmcTaskManager.h": "0e4423dee13329875d25faf0d631806823e492615d54531bd16c4b4a49d09c20",
       "include/game/RealmcTaskUpdate.h": "9e33e2868c51a7e0cd0447482e94b2b67ed034cbb976b05e504551c90cb8ba20",
@@ -3752,6 +3769,8 @@
       "config/GR8E69/audioplayer.json": "ff106a89b50233f7290cc7fd136effcc923cf4d59e397b5a38acba204fc85de6",
       "config/GR8E69/base64.json": "e88ebd5740a86b7f43b5b6812b6c4e81114d43dfae07a3e7429abb7c6a1bfec7",
       "config/GR8E69/baseline.json": "9ebff32fd809e72fdf889ab49760be2aa1172768f855af86d0251c1fc4da2ef7",
+      "config/GR8E69/block_base_destructor.json": "e817613833da4179b81cabf405a167d6a1bea01862cfda23610d4d0fe523ec38",
+      "config/GR8E69/block_calculator_constructor.json": "89a0116b0cfebca336ba094a8ae2298ef7385d40d470e65905265e79b2cfe7a3",
       "config/GR8E69/box_create.json": "08b81afd8e39210b2713de6d2c883d05afc7baaac67b5ec7dc4567f59ce7c7bf",
       "config/GR8E69/box_distance.json": "eb53a5981bd82d32e5650fa4c6698e1f0f22e0d5f123fc2ae6601c6a0ef05dc0",
       "config/GR8E69/box_tail.json": "93c8bd3f6a93ecf815426857be9e45c636f0c921b4294170f52fd857d8cbaeb3",
@@ -3809,6 +3828,7 @@
       "config/GR8E69/card_device_queries.json": "5e7ec9edf1744de32f46f8265b591d1948dddb91bc8de61991b5b12c5d4f55e7",
       "config/GR8E69/card_device_stats.json": "c11ee190f20ea664ad9a860bcc65d664e60eae6b3b259856630c50d104476fb9",
       "config/GR8E69/card_device_update.json": "8da1474dcac21a04b1d0d6503f8ed075a8871c124a0af77ba31511c6269e5777",
+      "config/GR8E69/card_names.json": "140540888b8e0d54dd7580889585a66970ba9725a94af5ac6d6f5c076d785cee",
       "config/GR8E69/cdb_separate1.json": "65a3bd1730754694e4fb3d96ee9cc10e5bb31f82153e11218cb750a2b4a58d02",
       "config/GR8E69/cdb_separate2.json": "e9c2d98cc07e121dfc3c15b8e6001bd637586d23c2f7c83266c084e1000be8f3",
       "config/GR8E69/cdb_separate3.json": "8b3c797d2a825cdfb32c30513a2d492f2edf87c951c20d8eff401224dc04b838",
@@ -3839,6 +3859,7 @@
       "config/GR8E69/comparisons/FnStatelessQEval.json": "502ec0004ef18beac1088929c545f5ba416033365c4d0b10d7878ac753a0227f",
       "config/GR8E69/comparisons/animshape_advance.json": "45f04f9c434327ad1dfb0270a3c2196c7c8f08eda50fc199c90e2f51960c73fa",
       "config/GR8E69/comparisons/animshape_rebind.json": "fd498d69ede7303c978eb397c39afac10abd30002dfbd6b72e1d344265deaf3b",
+      "config/GR8E69/comparisons/block_calculator_destructor.json": "d4a14bf6a6a68c5e69b07c19df4933c2a6a8f43596a740d73c6115eb0c9baa3d",
       "config/GR8E69/comparisons/bonusoptions_menu.json": "65940d3cd5cb22b5bda7959b23cc043a0d20e6a69b5fb01d84ba897edbc50e53",
       "config/GR8E69/comparisons/box_box_axis.json": "430ec85445d171973cbe141409beb8004b2f0d31e7e196749e40736ab5e4e889",
       "config/GR8E69/comparisons/box_box_partial.json": "b4bb7aed15a1ca735b9b70557d9b49ed10986f4cd371ae5265d7a6dff914b25e",
@@ -3934,6 +3955,8 @@
       "config/GR8E69/comparisons/fetype_create_image.json": "4f64e9c0de96ed79a7c78d743991ffbaf7ee970b6007e1b765686456d24ffc5e",
       "config/GR8E69/comparisons/fetypenode_fields.json": "dd410b7d49216725c8d1a6d8a5e7458df8a6924d206d4e437e69931eb1f3afb1",
       "config/GR8E69/comparisons/gc_driver_create_verify.json": "c2f547ac1c7020c992624c95613a6fd2dcdcdf9e300365ce549951eece557053",
+      "config/GR8E69/comparisons/gc_driver_lifecycle.json": "892221418fea659686c8277809619cdfb3a86de1ec176611e517a1d7ab2e6bad",
+      "config/GR8E69/comparisons/gc_driver_open.json": "dcdd8346cbbc2735f83d0477813bdc5fb47475f1e3f72b4362846623182c68c6",
       "config/GR8E69/comparisons/gc_driver_write.json": "198d2a24799a9ae0839f37ee8fd6e4a437dad8229bbb7c01af407d5e7a3f6f09",
       "config/GR8E69/comparisons/gc_task_delete.json": "f5a671e68fd6c262e000dec555e1896797e84e92922f5c4a6f7f4a2cfa1f511d",
       "config/GR8E69/comparisons/gc_task_exists.json": "413f591ea77ff356e57cb3d9c1ad8f54608e8ff617a2ac84812ca71128c82cad",
@@ -3963,6 +3986,7 @@
       "config/GR8E69/comparisons/loading_DynamicLoaderGetAddr.json": "ccfd822dc2e450c54947352533fad3b894f3e65a13cb02e3dc06b2e0ab806795",
       "config/GR8E69/comparisons/loading_DynamicLoaderInitialize.json": "09ba22038ae1c060bea682e1f15ee9be4f9069ec9b554ce82b9625df2634d8cd",
       "config/GR8E69/comparisons/loading_SymbolPoolSearch.json": "5b45b1b5f1215abf4bdadb049e5ece9e12722a7f6a87e1574e00e4d06406216d",
+      "config/GR8E69/comparisons/locale_string.json": "6464e9e38efcad2cddf7b0ad9a2d1529c94b599997d6c7e76660d678f58db40a",
       "config/GR8E69/comparisons/mc_public_card_queries.json": "70080603c103c23342e41d66d01321911ab720f086421af1f28495e18c101d7d",
       "config/GR8E69/comparisons/mc_save_load.json": "727f3c508b66a1a253ced86eb91b5593204d479dbb6eb16e5f939176ebd42d86",
       "config/GR8E69/comparisons/mc_startup.json": "880318ea58a61f66deeae390edc062f414d87653ec607a8cba3088939c9e257c",
@@ -3973,6 +3997,7 @@
       "config/GR8E69/comparisons/mcgc_operations.json": "2fea72088ad56e8790f4c6f1b68771af5ae02e495573e93653d45874b374e4e6",
       "config/GR8E69/comparisons/memcardpopup_display.json": "ec3635be8ec0b99058e0796ab22c25f34f3372264fa0cabb317cf7053f2df2a5",
       "config/GR8E69/comparisons/memorycard_selections.json": "1f7a83b11459aadc1b726bcf6918d8c4d0a56d19d2f36d83ebe34bee12b0830a",
+      "config/GR8E69/comparisons/message_options.json": "e9418903e212923ed887e90b12853d8c32cb94b07bf5125d9adac4101016e214",
       "config/GR8E69/comparisons/savepopup_draw.json": "9d92bf96bc79f5499a6c0443289f3519afd18bf7857c4e049b045a5ccd5a7f00",
       "config/GR8E69/comparisons/savepopup_setstring.json": "d50733793014ce3cf4240bb1350eb045ef2bc4b883456e9b610203df0df2efcf",
       "config/GR8E69/comparisons/savepopup_wait.json": "48a13e0edff891acaf055954cc6ca5ef47f63e0e69ffa3805f4ac326ca4fd86c",
@@ -3994,7 +4019,7 @@
       "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
       "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
       "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-      "config/GR8E69/comparisons.json": "1400d005d58a368e8e0c9b0f262585480db920743bfc2add10c33e5561301c5c",
+      "config/GR8E69/comparisons.json": "9b25a75c8272c6757f605903f135c3cacbac96be66ea8b4b1c7752b39b9f9d12",
       "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
       "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
       "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -4020,6 +4045,7 @@
       "config/GR8E69/device_b.json": "fcc3d822095821ae168f21b6c5c89e11efedeb9c1fcdad063290da70e0cdf911",
       "config/GR8E69/device_c.json": "fec1918232ec214c86deaf390ff1d274d5b2eaef7c9cd14be7e3e622bff6d325",
       "config/GR8E69/device_d.json": "0d211ba5bb46fbb995d2bec21e8233aef1ea0dce785da8616c54ea18f4cd2ad4",
+      "config/GR8E69/device_driver_destructor.json": "702bfe63ba2717d94a864bd354396030d3f8f3868a08748df788d8e2482dc391",
       "config/GR8E69/dolphin-network-source.json": "6b039c8ef3fc502a7441ab8f55160567fd2facec6c12d818739c3bc7fd741b82",
       "config/GR8E69/dolphin-source.json": "00e4890e3bb570018abbacc62a7beee8052c2ef4f115363b1716785b62884cf1",
       "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
@@ -4499,6 +4525,7 @@
       "config/GR8E69/gba_object_list.json": "e5a46ae430ee265e0eabfc4c50849f282c18d7714f44da7e9b7b3b2d731a99e9",
       "config/GR8E69/gc_driver_bio.json": "dd6d0f52303993ea385659c8c3b5591c03cdd5ff1602909a0d593031bbae1ff2",
       "config/GR8E69/gc_driver_files.json": "7773d29e452e749989c48c03e592251eccab420c14de923673f488a31fdfd926",
+      "config/GR8E69/gc_driver_find.json": "8e1d46cd5df549c87579268d4171ff7382429771d9bc92cd35ff578ee4abc41a",
       "config/GR8E69/gc_driver_header.json": "e6eccfa3091d77fd78db1a1461d1db2826bc9440744a6f7880cf4f80ae7c4c31",
       "config/GR8E69/gc_driver_mount.json": "e1a60d4270e544c6aaea7fee8821047449bc0a48871c93118702150d3b550883",
       "config/GR8E69/gc_interface_access.json": "76a3346908964e60d3240e1486fb9a966dca63a79b3821d57f59a8dc542c9287",
@@ -4583,6 +4610,7 @@
       "config/GR8E69/input_state.json": "420fc11884e0574393bd77a9e86d7f519bc4b39edcddb5f0cfdae93512d65954",
       "config/GR8E69/input_tail.json": "3d3f4329dd48ec1b9f50a86813e372486c148d345cc51c9e84081d0e1d654a48",
       "config/GR8E69/instanced_anim_light.json": "73759e82b3bf6870d54d6fbf2ef1b64ec4c688cb847000881824fb8fb3d00093",
+      "config/GR8E69/interface_refs.json": "5363790625507e014b7054d1fe879b6c42e9b93715aea51e980e0cf55802726d",
       "config/GR8E69/jaw_controller_ctor.json": "34ebd750d88f565421a7d8012ca30fca77ea5efe75bb9e81dac1017627be8d5c",
       "config/GR8E69/jaw_controller_motiontype.json": "f0998e4aa079cdafca1320e57a5a25cfa166bd3d71de883cd2a74cc2c599e4a1",
       "config/GR8E69/keyboardpopup_class.json": "a876b8a8f0a30406e6b66527a6286b3397263abbabeb0acbeda7aec4aa781c9f",
@@ -4633,6 +4661,9 @@
       "config/GR8E69/lmathlib.json": "51899835a51deba0c1c67ba0b6990e4c8bb952b15cbd8cdbd18a6c39a41fe246",
       "config/GR8E69/lmem.json": "50eb92b479e35bed12877647ea9ecc4bc675e7d8ee089d21104de03838f5ec3e",
       "config/GR8E69/lobject.json": "5679b667bf39a1876e7b5d4504b34bf213d2ef3fd888e6eb510f1dfdce3ba0ff",
+      "config/GR8E69/locale_file.json": "89d692bcfdc5d398ab6a8c77477074c591a9c55e041e1b1e7d250f1d20519bb0",
+      "config/GR8E69/locale_length.json": "68bcdf728eb45fb2dacf079c1f2858aec3e7304f81ad2aa714ed8f47aa810c3d",
+      "config/GR8E69/locale_lifecycle.json": "607d81846ab5a91bcef3a0abbc01f8ac05d3eb43fb19886a00bc3b561aeb2b9d",
       "config/GR8E69/lparser.json": "93ae5c377b25a2aab5cdf8bb334ae1e32566aebd1c42ba610011677ed1fc3f22",
       "config/GR8E69/lstate.json": "2dca6c0d1b7a242a49b878f236087d5f34d38038be296ef821b42c07a08d6b86",
       "config/GR8E69/lstring.json": "c6a931fda5622630192db62b22c3f2825c39dde05a150286e4697277332dd41a",
@@ -4718,6 +4749,8 @@
       "config/GR8E69/meshparticle_state.json": "531a61701ba7c56b328756c347ebcf24ef9d0f14dbe65ac6248f04c7866ef091",
       "config/GR8E69/meshparticle_update.json": "ce9c478d0be7ea0de10289315debaa5815c7bf7479547eddf84fd781f13886e4",
       "config/GR8E69/meshparticle_visible.json": "8689c1f66fa236a87f0b196e8694ce0b04d03d5881734a859a7357ef2f2a5581",
+      "config/GR8E69/message_destructor.json": "77c1ee5edafe7b7c0a48e7480cb4ccc86ce7a8027c8ce51e5aef66acf4158aba",
+      "config/GR8E69/message_slot.json": "a8ba1218245b59dc4904a54697a958568cf499fa613350711a5d6ae84bf4184f",
       "config/GR8E69/moh3soundevent_pause.json": "0ebc189f833e8b651073c8461e8c357e4b0bcb5fc1e332c89f78ecd1cc8e9175",
       "config/GR8E69/moh_boot.json": "2775340b4b22670a410b07b1668f0b326bbf529254223c83ce0e65a2102660f1",
       "config/GR8E69/moh_ld.json": "32a76032d8d9ae6095f28c2abe6cdcbb4b07aff805698b97085e7b9b5b14158f",
@@ -4981,7 +5014,7 @@
       "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
       "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
       "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-      "config/GR8E69/project.json": "5fbf7597b9504e2cfe0c1c66954e2ae1d521c8f5a8619a05bbd952ad5a216b1c",
+      "config/GR8E69/project.json": "d0a0832bb4a6a7e3a50ba51edd89e2530d0424166f26f254423ec62ab9d7a10a",
       "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
       "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
       "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -11278,6 +11311,154 @@
         "target_object_sha256": "3be483236d6e9326af4012565f8518b6bdd833d720fdcbc13f9c130afee664db",
         "diff_object_sha256": "a643194f76e385085975aa3be1d783d13ad3475eb955af775a9c7815578f5afb",
         "diff_sha256": "49defb9d5dd76d03e6579877343c230d20f106b7dfa5046a8e1d2a13d4beee41"
+      },
+      {
+        "id": "compare_locale_string",
+        "functions": [
+          {
+            "name": "GetString__Q26Realmc6LocaleiPce",
+            "address": "0x802169e0",
+            "size": 1044,
+            "binding": 1,
+            "compiled_address": "0x802169e0",
+            "compiled_size": 1032,
+            "target_sha256": "553d978dd6226ae60b2d3d82b28673600b94fa5033874bcbb4e32004be2e0c07",
+            "compiled_sha256": "be1c799e4ae9fe24950c6d6e6f1d2002096235011577075e948b4fe1b544d0ff",
+            "differing_bytes": 790,
+            "status": "partial",
+            "objdiff_percent": 79.570885,
+            "fuzzy_match_percent": 79.570885
+          }
+        ],
+        "object_sha256": "7b073f0a31ebf379baac9a1975f0c4add664cd84c2af11445f1dfb6560423100",
+        "linked_sha256": "6f4c9f7b44e49bbc166010690f7109cc2253b12e9ec27ad766b86286deb7279a",
+        "target_object_sha256": "f86d3e6a81e96d8fa144af1bb622750cae423bfba2b15b9e6b47775ee551b112",
+        "diff_object_sha256": "81d2ff8d0a77e3701e7c7ec735913aafb20825c794bad19870aab23d1c8e6d58",
+        "diff_sha256": "64d8ff9a71a6655d5e672e8e6629d84a7e0aa649c6f3adde8753bd84516f6fa2"
+      },
+      {
+        "id": "compare_message_options",
+        "functions": [
+          {
+            "name": "LcGetSlotString__Q26Realmc9GCMessagei",
+            "address": "0x802953e0",
+            "size": 20,
+            "binding": 1,
+            "compiled_address": "0x802953e0",
+            "compiled_size": 20,
+            "target_sha256": "d4affbe28c75f24c1b58aa9d668471d1f43c45f55f91183ffbaa3a00999fbada",
+            "compiled_sha256": "d4affbe28c75f24c1b58aa9d668471d1f43c45f55f91183ffbaa3a00999fbada",
+            "differing_bytes": 0,
+            "status": "linked_context",
+            "objdiff_percent": 100.0,
+            "fuzzy_match_percent": 100
+          },
+          {
+            "name": "LC_SetOptions__Q26Realmc9GCMessageiiPc",
+            "address": "0x802953f4",
+            "size": 820,
+            "binding": 1,
+            "compiled_address": "0x802953f4",
+            "compiled_size": 812,
+            "target_sha256": "4425e9066fe30362a041afe688ec695ec6fc7def3dd1ab7a332964a31be393d7",
+            "compiled_sha256": "489ed9fd0a1d6f8c9379496ee4bd690b3e61247ef5c8d35c3a1862c154833436",
+            "differing_bytes": 596,
+            "status": "partial",
+            "objdiff_percent": 96.43414,
+            "fuzzy_match_percent": 96.43414
+          }
+        ],
+        "object_sha256": "be4bf627600257b6ac2bc92f7f15ec822be0d715e251d66957f88b28c6944bdf",
+        "linked_sha256": "9ea13c580ff2ef8c4811f7614e1c8708611f756fd297c04af300ab760d0f8877",
+        "target_object_sha256": "9918f7ba0eda00759437ae63560dcf77f606e0444f312111e69de7e3720cad38",
+        "diff_object_sha256": "bbcf1b3561902e6e5b9d20ee73724b7673965cfff1a49ba871376f543f550262",
+        "diff_sha256": "7c18e83608f7d2707ca341fb6982a6b51f06ce31b1ba638a1bc0b3425bdbddb0"
+      },
+      {
+        "id": "compare_gc_driver_open",
+        "functions": [
+          {
+            "name": "OpenFile__Q26Realmc8GCDriverRCQ26Realmc6CardIDPCQ26Realmc8FileInfoQ26Realmc12FileOpenModePPQ26Realmc18OpenFileDescriptor",
+            "address": "0x80214f00",
+            "size": 588,
+            "binding": 1,
+            "compiled_address": "0x80214f00",
+            "compiled_size": 616,
+            "target_sha256": "db65119b1a5c6d66bd7a592f0e4768c32f5ddaa350806e300fa85fa78495efc0",
+            "compiled_sha256": "d178cfb8d5d84962d9e048165aa1336fac10ec6b572591e43eaf175d4226482d",
+            "differing_bytes": 531,
+            "status": "partial",
+            "objdiff_percent": 46.9932,
+            "fuzzy_match_percent": 46.9932
+          }
+        ],
+        "object_sha256": "d746bf046ad9db7081ebc3ac2dc527510ab471cdc37ff8020c2966dcea828102",
+        "linked_sha256": "48e79d1e0553f1fa8009b4babc7dc8264578a8f1c5ed275f7b1470467e46802f",
+        "target_object_sha256": "04988998bec4053ec25a8bff0e560de4b1d13c18ff17e1c989e9473c5234ee5a",
+        "diff_object_sha256": "2046d2b27088c53ea6cda3b6053dbecd3228da33394053f3106f33139149ac40",
+        "diff_sha256": "55aaa02289cfd681320d348fc9d4948481f0f4af929ee4c28866a6d3924106fa"
+      },
+      {
+        "id": "compare_gc_driver_lifecycle",
+        "functions": [
+          {
+            "name": "__Q26Realmc8GCDriverPCQ26Realmc14ConfigSettings",
+            "address": "0x80214818",
+            "size": 332,
+            "binding": 1,
+            "compiled_address": "0x80214818",
+            "compiled_size": 332,
+            "target_sha256": "6f3593e6046178db4d7b60a07c84d40960b0538f6d49c94a4de91965376cba5d",
+            "compiled_sha256": "8385782b26c567ce628d0c18ef8107615fab8aa610f630a0fe4b7d3d783d8a36",
+            "differing_bytes": 28,
+            "status": "partial",
+            "objdiff_percent": 94.686745,
+            "fuzzy_match_percent": 94.686745
+          },
+          {
+            "name": "_._Q26Realmc8GCDriver",
+            "address": "0x80214964",
+            "size": 128,
+            "binding": 1,
+            "compiled_address": "0x80214964",
+            "compiled_size": 128,
+            "target_sha256": "0dda37dcbc0fa23c276af7d765bfa9c50de2fc841836500d60c319a907e8f85f",
+            "compiled_sha256": "d66d10ae85de16fec3ab8d06b4c7fc841dfcc5ba419cf566a33c5bd1c2bcfd35",
+            "differing_bytes": 14,
+            "status": "partial",
+            "objdiff_percent": 85.625,
+            "fuzzy_match_percent": 85.625
+          }
+        ],
+        "object_sha256": "054388047457bb4a4632afa79a07ea218b3c398b4a54d7f04012fba7b8229c55",
+        "linked_sha256": "72a5c493f149c46b5fec393ef927c757f0012d27f6b7622c4235c2f9ad40b1e1",
+        "target_object_sha256": "014b59f42dfad89700826724060022a428a128bc6c2443b8cb300825912c5625",
+        "diff_object_sha256": "24739abc5c873cfc6276b524962d1368b7182ccee5ae932859da2b672b3eb64c",
+        "diff_sha256": "31fc9ebd6dd381bb5c906dca7424702ac83d02554d04c860639f44caffc80928"
+      },
+      {
+        "id": "compare_block_calculator_destructor",
+        "functions": [
+          {
+            "name": "_._Q26Realmc18BlockCalculatorImp",
+            "address": "0x80216698",
+            "size": 52,
+            "binding": 1,
+            "compiled_address": "0x80216698",
+            "compiled_size": 48,
+            "target_sha256": "7159e17ab8c74fc14dc4030cca0fe43f7a0e1e21e5e8fb24fd8e5018ce842042",
+            "compiled_sha256": "182a1565a13b78fde86ec162d3741fc977871a8f1bf0ec839900d3b6dfd7970e",
+            "differing_bytes": 30,
+            "status": "partial",
+            "objdiff_percent": 87.23077,
+            "fuzzy_match_percent": 87.23077
+          }
+        ],
+        "object_sha256": "46c779e8dcd4c449a0b549b3839139bc00c646b234a4f35c1e0f3440b69d0e05",
+        "linked_sha256": "bf345eb996aeb1001692293194981a604c059a3c700998bf9f56719831549488",
+        "target_object_sha256": "512e5b9915151e187fc37c078caec1fe153ad74b4c1f464c2e460bbc0ddf09d5",
+        "diff_object_sha256": "b370f128320546ba37a43ac13d975ac54e24686e7769746672d7726fb41f7894",
+        "diff_sha256": "ad7dd454a32cc69aad2bfc6bba6a1335a1307b4f028f6aed109c69c5a07fe5c5"
       }
     ]
   },
@@ -11287,14 +11468,14 @@
   "dol_sha1": "6abed07aefb9be8cb2cd3c4e0fa53a1fde8db04d",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1346180,
+    "matching_code_bytes": 1347304,
     "total_executable_code_bytes": 2492032,
-    "percent": 54.01937053777801,
+    "percent": 54.06447429246494,
     "categories": {
-      "reconstructed_game": 953964,
+      "reconstructed_game": 955088,
       "restored_library": 392216
     },
-    "matching_functions": 7097
+    "matching_functions": 7112
   },
   "input_sha256": {
     "config/GR8E69/AX.json": "24ff5b9f21cad950ae286f1789b084b0c66a95faa490b40bcf692a96c0f4328b",
@@ -11644,6 +11825,8 @@
     "config/GR8E69/audioplayer.json": "ff106a89b50233f7290cc7fd136effcc923cf4d59e397b5a38acba204fc85de6",
     "config/GR8E69/base64.json": "e88ebd5740a86b7f43b5b6812b6c4e81114d43dfae07a3e7429abb7c6a1bfec7",
     "config/GR8E69/baseline.json": "9ebff32fd809e72fdf889ab49760be2aa1172768f855af86d0251c1fc4da2ef7",
+    "config/GR8E69/block_base_destructor.json": "e817613833da4179b81cabf405a167d6a1bea01862cfda23610d4d0fe523ec38",
+    "config/GR8E69/block_calculator_constructor.json": "89a0116b0cfebca336ba094a8ae2298ef7385d40d470e65905265e79b2cfe7a3",
     "config/GR8E69/box_create.json": "08b81afd8e39210b2713de6d2c883d05afc7baaac67b5ec7dc4567f59ce7c7bf",
     "config/GR8E69/box_distance.json": "eb53a5981bd82d32e5650fa4c6698e1f0f22e0d5f123fc2ae6601c6a0ef05dc0",
     "config/GR8E69/box_tail.json": "93c8bd3f6a93ecf815426857be9e45c636f0c921b4294170f52fd857d8cbaeb3",
@@ -11701,6 +11884,7 @@
     "config/GR8E69/card_device_queries.json": "5e7ec9edf1744de32f46f8265b591d1948dddb91bc8de61991b5b12c5d4f55e7",
     "config/GR8E69/card_device_stats.json": "c11ee190f20ea664ad9a860bcc65d664e60eae6b3b259856630c50d104476fb9",
     "config/GR8E69/card_device_update.json": "8da1474dcac21a04b1d0d6503f8ed075a8871c124a0af77ba31511c6269e5777",
+    "config/GR8E69/card_names.json": "140540888b8e0d54dd7580889585a66970ba9725a94af5ac6d6f5c076d785cee",
     "config/GR8E69/cdb_separate1.json": "65a3bd1730754694e4fb3d96ee9cc10e5bb31f82153e11218cb750a2b4a58d02",
     "config/GR8E69/cdb_separate2.json": "e9c2d98cc07e121dfc3c15b8e6001bd637586d23c2f7c83266c084e1000be8f3",
     "config/GR8E69/cdb_separate3.json": "8b3c797d2a825cdfb32c30513a2d492f2edf87c951c20d8eff401224dc04b838",
@@ -11731,6 +11915,7 @@
     "config/GR8E69/comparisons/FnStatelessQEval.json": "502ec0004ef18beac1088929c545f5ba416033365c4d0b10d7878ac753a0227f",
     "config/GR8E69/comparisons/animshape_advance.json": "45f04f9c434327ad1dfb0270a3c2196c7c8f08eda50fc199c90e2f51960c73fa",
     "config/GR8E69/comparisons/animshape_rebind.json": "fd498d69ede7303c978eb397c39afac10abd30002dfbd6b72e1d344265deaf3b",
+    "config/GR8E69/comparisons/block_calculator_destructor.json": "d4a14bf6a6a68c5e69b07c19df4933c2a6a8f43596a740d73c6115eb0c9baa3d",
     "config/GR8E69/comparisons/bonusoptions_menu.json": "65940d3cd5cb22b5bda7959b23cc043a0d20e6a69b5fb01d84ba897edbc50e53",
     "config/GR8E69/comparisons/box_box_axis.json": "430ec85445d171973cbe141409beb8004b2f0d31e7e196749e40736ab5e4e889",
     "config/GR8E69/comparisons/box_box_partial.json": "b4bb7aed15a1ca735b9b70557d9b49ed10986f4cd371ae5265d7a6dff914b25e",
@@ -11826,6 +12011,8 @@
     "config/GR8E69/comparisons/fetype_create_image.json": "4f64e9c0de96ed79a7c78d743991ffbaf7ee970b6007e1b765686456d24ffc5e",
     "config/GR8E69/comparisons/fetypenode_fields.json": "dd410b7d49216725c8d1a6d8a5e7458df8a6924d206d4e437e69931eb1f3afb1",
     "config/GR8E69/comparisons/gc_driver_create_verify.json": "c2f547ac1c7020c992624c95613a6fd2dcdcdf9e300365ce549951eece557053",
+    "config/GR8E69/comparisons/gc_driver_lifecycle.json": "892221418fea659686c8277809619cdfb3a86de1ec176611e517a1d7ab2e6bad",
+    "config/GR8E69/comparisons/gc_driver_open.json": "dcdd8346cbbc2735f83d0477813bdc5fb47475f1e3f72b4362846623182c68c6",
     "config/GR8E69/comparisons/gc_driver_write.json": "198d2a24799a9ae0839f37ee8fd6e4a437dad8229bbb7c01af407d5e7a3f6f09",
     "config/GR8E69/comparisons/gc_task_delete.json": "f5a671e68fd6c262e000dec555e1896797e84e92922f5c4a6f7f4a2cfa1f511d",
     "config/GR8E69/comparisons/gc_task_exists.json": "413f591ea77ff356e57cb3d9c1ad8f54608e8ff617a2ac84812ca71128c82cad",
@@ -11855,6 +12042,7 @@
     "config/GR8E69/comparisons/loading_DynamicLoaderGetAddr.json": "ccfd822dc2e450c54947352533fad3b894f3e65a13cb02e3dc06b2e0ab806795",
     "config/GR8E69/comparisons/loading_DynamicLoaderInitialize.json": "09ba22038ae1c060bea682e1f15ee9be4f9069ec9b554ce82b9625df2634d8cd",
     "config/GR8E69/comparisons/loading_SymbolPoolSearch.json": "5b45b1b5f1215abf4bdadb049e5ece9e12722a7f6a87e1574e00e4d06406216d",
+    "config/GR8E69/comparisons/locale_string.json": "6464e9e38efcad2cddf7b0ad9a2d1529c94b599997d6c7e76660d678f58db40a",
     "config/GR8E69/comparisons/mc_public_card_queries.json": "70080603c103c23342e41d66d01321911ab720f086421af1f28495e18c101d7d",
     "config/GR8E69/comparisons/mc_save_load.json": "727f3c508b66a1a253ced86eb91b5593204d479dbb6eb16e5f939176ebd42d86",
     "config/GR8E69/comparisons/mc_startup.json": "880318ea58a61f66deeae390edc062f414d87653ec607a8cba3088939c9e257c",
@@ -11865,6 +12053,7 @@
     "config/GR8E69/comparisons/mcgc_operations.json": "2fea72088ad56e8790f4c6f1b68771af5ae02e495573e93653d45874b374e4e6",
     "config/GR8E69/comparisons/memcardpopup_display.json": "ec3635be8ec0b99058e0796ab22c25f34f3372264fa0cabb317cf7053f2df2a5",
     "config/GR8E69/comparisons/memorycard_selections.json": "1f7a83b11459aadc1b726bcf6918d8c4d0a56d19d2f36d83ebe34bee12b0830a",
+    "config/GR8E69/comparisons/message_options.json": "e9418903e212923ed887e90b12853d8c32cb94b07bf5125d9adac4101016e214",
     "config/GR8E69/comparisons/savepopup_draw.json": "9d92bf96bc79f5499a6c0443289f3519afd18bf7857c4e049b045a5ccd5a7f00",
     "config/GR8E69/comparisons/savepopup_setstring.json": "d50733793014ce3cf4240bb1350eb045ef2bc4b883456e9b610203df0df2efcf",
     "config/GR8E69/comparisons/savepopup_wait.json": "48a13e0edff891acaf055954cc6ca5ef47f63e0e69ffa3805f4ac326ca4fd86c",
@@ -11886,7 +12075,7 @@
     "config/GR8E69/comparisons/sphere_visibility.json": "2293c09db6d2ed5ef7b02055a6ae53de114dc74a2e9d1c26c35e5ae332c2367e",
     "config/GR8E69/comparisons/thrown_bullet_commit.json": "5fbd1600a50b8e5e43e5b699dab2b0a975a23afe9beb36ce13c250c837f27e66",
     "config/GR8E69/comparisons/triangle_nearest.json": "1db65edb247e6e751b7dbe2d2e1d1945077ce757d9eaf20f4c8353f3b1eb8c51",
-    "config/GR8E69/comparisons.json": "1400d005d58a368e8e0c9b0f262585480db920743bfc2add10c33e5561301c5c",
+    "config/GR8E69/comparisons.json": "9b25a75c8272c6757f605903f135c3cacbac96be66ea8b4b1c7752b39b9f9d12",
     "config/GR8E69/compartment_draw_enabled.json": "730b38a0998449f373a9662e21aca81719a2c97d3343655dd4bdbf108cf66b4e",
     "config/GR8E69/compartment_init.json": "c81d407c5a80e7637234adc8c653bb20d536159d7c6b2a164ec1cc43f40f1a7c",
     "config/GR8E69/compartment_instance_loaders.json": "823865f150f0812ae043dcb98a095dea11de008524e96be32931e73f394fa31c",
@@ -11912,6 +12101,7 @@
     "config/GR8E69/device_b.json": "fcc3d822095821ae168f21b6c5c89e11efedeb9c1fcdad063290da70e0cdf911",
     "config/GR8E69/device_c.json": "fec1918232ec214c86deaf390ff1d274d5b2eaef7c9cd14be7e3e622bff6d325",
     "config/GR8E69/device_d.json": "0d211ba5bb46fbb995d2bec21e8233aef1ea0dce785da8616c54ea18f4cd2ad4",
+    "config/GR8E69/device_driver_destructor.json": "702bfe63ba2717d94a864bd354396030d3f8f3868a08748df788d8e2482dc391",
     "config/GR8E69/dolphin-network-source.json": "6b039c8ef3fc502a7441ab8f55160567fd2facec6c12d818739c3bc7fd741b82",
     "config/GR8E69/dolphin-source.json": "00e4890e3bb570018abbacc62a7beee8052c2ef4f115363b1716785b62884cf1",
     "config/GR8E69/draw_context_begin.json": "7a5504ad2d7092dd26700b1308345520ff30fba18f392171339756a881ff0eb3",
@@ -12391,6 +12581,7 @@
     "config/GR8E69/gba_object_list.json": "e5a46ae430ee265e0eabfc4c50849f282c18d7714f44da7e9b7b3b2d731a99e9",
     "config/GR8E69/gc_driver_bio.json": "dd6d0f52303993ea385659c8c3b5591c03cdd5ff1602909a0d593031bbae1ff2",
     "config/GR8E69/gc_driver_files.json": "7773d29e452e749989c48c03e592251eccab420c14de923673f488a31fdfd926",
+    "config/GR8E69/gc_driver_find.json": "8e1d46cd5df549c87579268d4171ff7382429771d9bc92cd35ff578ee4abc41a",
     "config/GR8E69/gc_driver_header.json": "e6eccfa3091d77fd78db1a1461d1db2826bc9440744a6f7880cf4f80ae7c4c31",
     "config/GR8E69/gc_driver_mount.json": "e1a60d4270e544c6aaea7fee8821047449bc0a48871c93118702150d3b550883",
     "config/GR8E69/gc_interface_access.json": "76a3346908964e60d3240e1486fb9a966dca63a79b3821d57f59a8dc542c9287",
@@ -12475,6 +12666,7 @@
     "config/GR8E69/input_state.json": "420fc11884e0574393bd77a9e86d7f519bc4b39edcddb5f0cfdae93512d65954",
     "config/GR8E69/input_tail.json": "3d3f4329dd48ec1b9f50a86813e372486c148d345cc51c9e84081d0e1d654a48",
     "config/GR8E69/instanced_anim_light.json": "73759e82b3bf6870d54d6fbf2ef1b64ec4c688cb847000881824fb8fb3d00093",
+    "config/GR8E69/interface_refs.json": "5363790625507e014b7054d1fe879b6c42e9b93715aea51e980e0cf55802726d",
     "config/GR8E69/jaw_controller_ctor.json": "34ebd750d88f565421a7d8012ca30fca77ea5efe75bb9e81dac1017627be8d5c",
     "config/GR8E69/jaw_controller_motiontype.json": "f0998e4aa079cdafca1320e57a5a25cfa166bd3d71de883cd2a74cc2c599e4a1",
     "config/GR8E69/keyboardpopup_class.json": "a876b8a8f0a30406e6b66527a6286b3397263abbabeb0acbeda7aec4aa781c9f",
@@ -12525,6 +12717,9 @@
     "config/GR8E69/lmathlib.json": "51899835a51deba0c1c67ba0b6990e4c8bb952b15cbd8cdbd18a6c39a41fe246",
     "config/GR8E69/lmem.json": "50eb92b479e35bed12877647ea9ecc4bc675e7d8ee089d21104de03838f5ec3e",
     "config/GR8E69/lobject.json": "5679b667bf39a1876e7b5d4504b34bf213d2ef3fd888e6eb510f1dfdce3ba0ff",
+    "config/GR8E69/locale_file.json": "89d692bcfdc5d398ab6a8c77477074c591a9c55e041e1b1e7d250f1d20519bb0",
+    "config/GR8E69/locale_length.json": "68bcdf728eb45fb2dacf079c1f2858aec3e7304f81ad2aa714ed8f47aa810c3d",
+    "config/GR8E69/locale_lifecycle.json": "607d81846ab5a91bcef3a0abbc01f8ac05d3eb43fb19886a00bc3b561aeb2b9d",
     "config/GR8E69/lparser.json": "93ae5c377b25a2aab5cdf8bb334ae1e32566aebd1c42ba610011677ed1fc3f22",
     "config/GR8E69/lstate.json": "2dca6c0d1b7a242a49b878f236087d5f34d38038be296ef821b42c07a08d6b86",
     "config/GR8E69/lstring.json": "c6a931fda5622630192db62b22c3f2825c39dde05a150286e4697277332dd41a",
@@ -12610,6 +12805,8 @@
     "config/GR8E69/meshparticle_state.json": "531a61701ba7c56b328756c347ebcf24ef9d0f14dbe65ac6248f04c7866ef091",
     "config/GR8E69/meshparticle_update.json": "ce9c478d0be7ea0de10289315debaa5815c7bf7479547eddf84fd781f13886e4",
     "config/GR8E69/meshparticle_visible.json": "8689c1f66fa236a87f0b196e8694ce0b04d03d5881734a859a7357ef2f2a5581",
+    "config/GR8E69/message_destructor.json": "77c1ee5edafe7b7c0a48e7480cb4ccc86ce7a8027c8ce51e5aef66acf4158aba",
+    "config/GR8E69/message_slot.json": "a8ba1218245b59dc4904a54697a958568cf499fa613350711a5d6ae84bf4184f",
     "config/GR8E69/moh3soundevent_pause.json": "0ebc189f833e8b651073c8461e8c357e4b0bcb5fc1e332c89f78ecd1cc8e9175",
     "config/GR8E69/moh_boot.json": "2775340b4b22670a410b07b1668f0b326bbf529254223c83ce0e65a2102660f1",
     "config/GR8E69/moh_ld.json": "32a76032d8d9ae6095f28c2abe6cdcbb4b07aff805698b97085e7b9b5b14158f",
@@ -12873,7 +13070,7 @@
     "config/GR8E69/popup_message_dtor.json": "ad615c2d02ccd9d8fdee2dcbab40f5598d04222fc26509841431b89f6c5c011b",
     "config/GR8E69/position_sound_copy.json": "6c1e3e5c02bb4e22406d9370de055031bd04c575f9b63e9b6611560b64d8456c",
     "config/GR8E69/position_sound_defaults.json": "b9cb53458414b4b2f8e97c552ab96884f09a137d36883e77dad7795fb908a24c",
-    "config/GR8E69/project.json": "5fbf7597b9504e2cfe0c1c66954e2ae1d521c8f5a8619a05bbd952ad5a216b1c",
+    "config/GR8E69/project.json": "d0a0832bb4a6a7e3a50ba51edd89e2530d0424166f26f254423ec62ab9d7a10a",
     "config/GR8E69/projectile_accessors.json": "5851f821233d730dc3d1a13808fd77e106f14662c4097d457de5c19c5d860a6e",
     "config/GR8E69/projectile_bounds.json": "3e87ca73b6c04ec2f9e5049fec24394baf29808a70656c93a29abe0d15e35be2",
     "config/GR8E69/projectile_collision_id.json": "f5218fa896d09cc78c143f20c86bf74f21af1c0b47093737d74acd284b8c5bf5",
@@ -14432,9 +14629,11 @@
     "include/game/PropertyReaders.h": "b071c0e9a64579b83d6d5955914a9a8b2357f7914fa2f21f6c8548f11463b54a",
     "include/game/Rcmp.h": "84df0021ab0c74719fd24cfb9bcde67ef05de94330531dbf718631f5baaec899",
     "include/game/RcmpMadCodec.h": "3972d6a4882777dd85530d267b959c8d5c62439426cd39a7aae9770c01003047",
-    "include/game/RealmcBlockCalculator.h": "08872d0f339ebbf5a70590c31f17b1c62afdee80aaeed8098738699dd9dbc41c",
-    "include/game/RealmcDriver.h": "3fc6e772b881b6d19bdda76f5a6c7b85a91a10269695376c52115ab2c41af9f2",
+    "include/game/RealmcBlockCalculator.h": "0be77d6bad382b0b3615554fa3dbf21371da8e3ad63bb081050bdaa82caacfb6",
+    "include/game/RealmcDriver.h": "65b6ac0a62ff684cb7dfd2d0e42a9f05c08b517aadb136cb3c78058424f53ca1",
+    "include/game/RealmcDriverLifecycle.h": "13e3ad755c5162a83b924013b892678eb63e01ad835d9df6b18ddd30f063e484",
     "include/game/RealmcInterface.h": "943e032701004e66f0adb23c7b235f2174af4bcb0f8900baf18f3133df0a5756",
+    "include/game/RealmcLocale.h": "d0058ebdbd03c82cbb1d25efdd47bccaa65799e37ee380009018af46e66df245",
     "include/game/RealmcPublic.h": "90e9339fcc510af550e5213a18c87a56ed548f0b110fb5fe247de23145fbd7da",
     "include/game/RealmcTaskManager.h": "0e4423dee13329875d25faf0d631806823e492615d54531bd16c4b4a49d09c20",
     "include/game/RealmcTaskUpdate.h": "9e33e2868c51a7e0cd0447482e94b2b67ed034cbb976b05e504551c90cb8ba20",
@@ -16004,13 +16203,21 @@
     "src/matrix/vector.cpp": "3b10137c31cbb0c367c98b151c79e6f730d8308a23f48e4e17fb7f802c995a5a",
     "src/matrix/vector_dot.cpp": "cb4baa174ae4153fdd4a7f95d54642772e3dc8003ea1cd570932f3d8dad5029a",
     "src/memory/memstack.cpp": "e472593fd57e5103524803aa1e7575b48df0a39a12c3c0d23571762ef21d7a0e",
+    "src/memorycard/block_base_destructor.cpp": "ad64cddcaec502200344eb6b56db516d8a36f6fedb7e77fc5d49dc3a8493dd1a",
+    "src/memorycard/block_calculator_constructor.cpp": "8922389b6b1bacdc76de567774a668e9ce94f6c772dded916313378219b1d53e",
+    "src/memorycard/block_calculator_destructor.cpp": "fbd321e5f81ec36a9400352bac2d05b039c20ba982168bfd2c5851ea486ee877",
+    "src/memorycard/card_names.cpp": "351e7df2a6ff00099809319649bdf8aac3110a8c655e91865fa51779c50c5fc2",
+    "src/memorycard/device_driver_destructor.cpp": "4ff5ba8938b7c9f7250a9beae9f2ddc5cbb3ab2b3733d75e28879a0888e569a1",
     "src/memorycard/file_descriptor_clear.cpp": "47eb051dac3c31fea5dc8a3da15f77065112593e0afee76e5bc84faa30139e68",
     "src/memorycard/file_descriptor_init.cpp": "7910f956f1bbc7f3547c5101814bdd053277044d88a324516bcb3db44b96d768",
     "src/memorycard/gc_driver_bio.cpp": "74d811024f98397854ad1718e5877d0d48580092235dd9e2fd040f8d8dfee0e2",
     "src/memorycard/gc_driver_create_verify.cpp": "9895f2616cc197f4ff632035fc06f24986718d87ca12f4aa05497337e45331ec",
     "src/memorycard/gc_driver_files.cpp": "f1831fe8c01ac1ba4d921852af4515a6056e14e4a0adb6722d601f36dd6864ff",
+    "src/memorycard/gc_driver_find.cpp": "2b38e8063c220f1761b042d5f7a2359d05839d6d4b18c9e10ce42665fe6b8c00",
     "src/memorycard/gc_driver_header.cpp": "d37293ecdd3e997c6b2d7e5e1d1f59f5007f2259c3ed1b40854675cc43492f17",
+    "src/memorycard/gc_driver_lifecycle.cpp": "5546ceaf05407bd64d6e199820ab5e28d6d596a3a4ccf6fcaf0cd099428c6abc",
     "src/memorycard/gc_driver_mount.cpp": "958b9c1f21bdc9cf45fbef2a3de9def9c151ac15f1664523bced8f2d5b2f012a",
+    "src/memorycard/gc_driver_open.cpp": "f80361a6c8394ecded37066b21c39d6c68ede10af3b3095b67efa5a468b0da83",
     "src/memorycard/gc_driver_write.cpp": "b0ffbb1ca9320bf97ac5b71a62ca9eb64182743fe9f8acbb2750b399a96b88a7",
     "src/memorycard/gc_interface_access.cpp": "8d6a6684defa6c496531b98b44cbb7dd80362698ff8f014c469910d8ec082551",
     "src/memorycard/gc_interface_create.cpp": "63a2b6c74a211f0f9f2320d664630fd900202547c9ad53fadd36af45c48c8725",
@@ -16030,6 +16237,11 @@
     "src/memorycard/gc_task_unmount.cpp": "e27e045f20724e38ac59db91feceaa78b9a8ad8b694bba9d8c036f139f86a853",
     "src/memorycard/gc_task_write.cpp": "df22570c1d524ac2f25c91d64660f05ad4139c57ed7138d943da9184772d833f",
     "src/memorycard/gc_trc_updates.cpp": "18956088321087a994dc3acdadecbe552bf56d1f83c11820c0a3aea491f75fd4",
+    "src/memorycard/interface_refs.cpp": "cea70e7961b4a0d5d9ca273684d7faff401e4a094a7cf182eee942246f18ff8b",
+    "src/memorycard/locale_file.cpp": "d3e9c710576809dce9bc55f66d45e809312265a3ea6669f111083d725cc603a4",
+    "src/memorycard/locale_length.cpp": "87ba10abbaab8cdeebac18033f2dafd63c913b20e725f259c7dad1c8db6cb316",
+    "src/memorycard/locale_lifecycle.cpp": "e7115d5a3a6ed9e65471676f0783034595c323a8256ccbebd6129409d023cffa",
+    "src/memorycard/locale_string.cpp": "edba02f305a8a711733c4131f3ad8e7e8be843b95d1c5ba0bc4ce48639cc4f8e",
     "src/memorycard/mc_block_calculator.cpp": "6a5112c599e867ff55b025baafc345c50fbc9406913a69117589294d3c60248c",
     "src/memorycard/mc_block_result.cpp": "b3e0a946f6106349fb165468378c49cd208d5646404a3aaf800c9635177cc587",
     "src/memorycard/mc_memvectors.cpp": "b8dffb2ce31b533c5b3b772dc5aceb83fd26e016cad0498d150c10d3f1281803",
@@ -16037,6 +16249,8 @@
     "src/memorycard/mc_task_end.cpp": "bdb7922ed963fdd8287dd9ddd7b7998f2521a90ec25b5f80dd0236dd1aeea32d",
     "src/memorycard/mc_task_singleton.cpp": "cf1f78738a188a637eafb46ac9c1d034f436c697872436940ee0c2578822698e",
     "src/memorycard/message_clear.cpp": "41b782b44a1160f13de78ae478feb1113e58beae895627f74fd72ec7ad538259",
+    "src/memorycard/message_destructor.cpp": "0f9113de6c128109df25e491a4dd74643c3f0569b6278f7ad9ffec6f913eaeb2",
+    "src/memorycard/message_options.cpp": "160159dafdb884a1d60a6bfe2ec3ea338e720c69ef0a639f17959f43a79a930e",
     "src/memorycard/public_calls.cpp": "7c1030dcf2ab2b66caabf8d934bd16dc7531076e3ace1f9934d996b371ae4832",
     "src/memorycard/public_start.cpp": "4a6df3192efef4f410c7bbf9e2c2ec3aea6f31a7fc268c447e87f6881ac62f34",
     "src/memorycard/public_trc_files.cpp": "09f810042a96e58009ba8d056ac31819a5fc8c6f18327d407fc8f0902dcc636f",
@@ -68622,6 +68836,217 @@
       "discarded_functions": [],
       "object_sha256": "4d431c2633cece3796cde02961e391d79a602350a0239148564d40e0734c0773",
       "linked_sha256": "42b62ab584d6daa75aa7b54bd0118cbd43929ba1c3534d9f4c0b8787e10d2ac6"
+    },
+    {
+      "id": "locale_lifecycle",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 80,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "54a5cc180d5dfac637818f2af39ae3107cf73c0e46f43eea4b09e72897cb312c",
+      "linked_sha256": "63cae23199932a24f4f99bf42f63e0f0cae1ecdfeb190cc847e77879c17fc601"
+    },
+    {
+      "id": "locale_file",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 8,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "73f6e529e9047333ca6076876644922d3db6d7784722327b93f44e5418233747",
+      "linked_sha256": "1e1d51c4757852d16d1f4eae5d7cb3bb96893e35935f9c069c81841f7c1e9cb6"
+    },
+    {
+      "id": "locale_length",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 48,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "30e087c5fc72e3308256c6f324de59c1f53a3d02beacf7440fc83e32575021b3",
+      "linked_sha256": "43745801bd603951643464e0bd95feba736443be31bac59e79c717dd8d6a89fc"
+    },
+    {
+      "id": "message_destructor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "6f04d1bae349d8649ddeaa9c86abf476f83b6972dd4813c6ebcd0b728274337d",
+      "linked_sha256": "f2bbb9919499e54f190b2be8b91b83dc7aadb98d3007de2e0425c90db62f6a86"
+    },
+    {
+      "id": "card_names",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 232,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "90e81c4c8d8668d03c58a46a59a8771b00d6c01ef11e8b56dcfc3b2782ebf59f",
+      "linked_sha256": "8b977370254356020a2a2b510902415b269282b0af8b985240af480d56e1b2c5"
+    },
+    {
+      "id": "device_driver_destructor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 56,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__dl__Q26Realmc12DeviceDriverPvUi"
+      ],
+      "object_sha256": "44c25cae374422c8618a52db381b2d112ee4785c7ccaca2f3d970b0cfd85fd11",
+      "linked_sha256": "4a053ddfeb194912ec1533416e270f8b98abcf85d21a05d637d4ed4d22b24f9c"
+    },
+    {
+      "id": "block_calculator_constructor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 68,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "f6aab377119ca3eb9fc093ca5ba383cb320b929573ec93d1a0105213cf703457",
+      "linked_sha256": "3ba5eac53b11b3e6ef127e671b3918cfa3c99b180acb1fd3681912e4f4690e46"
+    },
+    {
+      "id": "block_base_destructor",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 52,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "aa4be7e3d213403a21c8e9631ae55490a10fa864e10251fdfe76918742d01fe6",
+      "linked_sha256": "c2edbca71b6fd775fd9ebd28e0d487569d7ed37b7047873383e89f17f9d6576c"
+    },
+    {
+      "id": "interface_refs",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 160,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "7a40a2627cbec98d967f36969b763394e0d32c4a07edbadaf817c6af9caaae17",
+      "linked_sha256": "4534c5c7fee5b4d1167cbc475ad0efeb8117b1a2ea009a8b8ed118140ea559ff"
+    },
+    {
+      "id": "gc_driver_find",
+      "category": "reconstructed_game",
+      "functions": 2,
+      "code_bytes": 348,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "345af13c416f8728d1768004baa861e877c1251f1d40cd863ada25391cacaefa",
+      "linked_sha256": "c238bf0bcc625214ab085df90204f87abfd5f9f485244dc3e594e4d11839c510"
+    },
+    {
+      "id": "message_slot",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 20,
+      "compiler_family": "ProDG",
+      "compiler_version": "3.8.1",
+      "compiler_flags": [
+        "-O2",
+        "-G8",
+        "-fno-exceptions",
+        "-fno-implicit-templates",
+        "-fno-strength-reduce"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "df65705fe7070f777588cb6527260072914c2d384fd2b3aaed8ab8bd37a30b06",
+      "linked_sha256": "96c2e27b0a030cf924718c064888166f2ee1b7bb6a69542cd833d1040b4e000b"
     }
   ],
   "code_map": {
@@ -86961,20 +87386,6 @@
             "kind": "function",
             "name": "TrcGetCardInfo__Q26Realmc11GCInterfaceRCQ26Realmc6CardID",
             "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8020f170",
-            "size": 48,
-            "kind": "function",
-            "name": "GetCardName__Q26Realmc11GCInterfaceRCQ26Realmc6CardID",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x8020f1a0",
-            "size": 184,
-            "kind": "function",
-            "name": "GetCardName__Q26Realmc11GCInterfaceRCQ26Realmc6CardIDPwi",
-            "evidence": "adjacent-compiler-markers"
           }
         ],
         "marker_interval": [
@@ -87192,20 +87603,6 @@
             "evidence": "adjacent-compiler-markers"
           },
           {
-            "address": "0x80215de0",
-            "size": 124,
-            "kind": "function",
-            "name": "FindFirst__Q26Realmc8GCDriverRCQ26Realmc6CardIDPQ26Realmc14FindInfoStruct",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x80215e5c",
-            "size": 224,
-            "kind": "function",
-            "name": "FindNext__Q26Realmc8GCDriver",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
             "address": "0x802163b0",
             "size": 260,
             "kind": "function",
@@ -87230,13 +87627,6 @@
         "file_record": 506,
         "file_name": "blockcalculator.cpp",
         "ranges": [
-          {
-            "address": "0x8021659c",
-            "size": 68,
-            "kind": "function",
-            "name": "__Q26Realmc18BlockCalculatorImp",
-            "evidence": "adjacent-compiler-markers"
-          },
           {
             "address": "0x80216698",
             "size": 52,
@@ -87268,20 +87658,6 @@
             "kind": "function",
             "name": "_._Q26Realmc12InterfaceImp",
             "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x802168e8",
-            "size": 20,
-            "kind": "function",
-            "name": "AddRef__Q26Realmc12InterfaceImp",
-            "evidence": "adjacent-compiler-markers"
-          },
-          {
-            "address": "0x802168fc",
-            "size": 140,
-            "kind": "function",
-            "name": "Release__Q26Realmc12InterfaceImp",
-            "evidence": "adjacent-compiler-markers"
           }
         ],
         "marker_interval": [
@@ -87290,41 +87666,13 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 80216988",
+        "name": "Unknown file/.text @ 802169e0",
         "ranges": [
-          {
-            "address": "0x80216988",
-            "size": 28,
-            "kind": "function",
-            "name": "__Q26Realmc6Locale",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802169a4",
-            "size": 52,
-            "kind": "function",
-            "name": "_._Q26Realmc6Locale",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802169d8",
-            "size": 8,
-            "kind": "function",
-            "name": "SetTrcFile__Q26Realmc6LocalePCv",
-            "evidence": "unknown-file"
-          },
           {
             "address": "0x802169e0",
             "size": 1044,
             "kind": "function",
             "name": "GetString__Q26Realmc6LocaleiPce",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80216df4",
-            "size": 48,
-            "kind": "function",
-            "name": "GetWstrLength__Q26Realmc6LocalePCw",
             "evidence": "unknown-file"
           }
         ]
@@ -93110,30 +93458,6 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 802951b4",
-        "ranges": [
-          {
-            "address": "0x802951b4",
-            "size": 52,
-            "kind": "function",
-            "name": "_._Q26Realmc9GCMessage",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80295218",
-        "ranges": [
-          {
-            "address": "0x80295218",
-            "size": 52,
-            "kind": "function",
-            "name": "_._Q26Realmc15BlockCalculator",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
         "name": "Unknown file/.text @ 802952dc",
         "ranges": [
           {
@@ -93154,26 +93478,17 @@
             "kind": "function",
             "name": "TrcSingletonAssert__Q26Realmc11TaskManagerPQ26Realmc4Task",
             "evidence": "unknown-file"
-          },
-          {
-            "address": "0x802953e0",
-            "size": 20,
-            "kind": "function",
-            "name": "LcGetSlotString__Q26Realmc9GCMessagei",
-            "evidence": "unknown-file"
-          },
+          }
+        ]
+      },
+      {
+        "name": "Unknown file/.text @ 802953f4",
+        "ranges": [
           {
             "address": "0x802953f4",
             "size": 820,
             "kind": "function",
             "name": "LC_SetOptions__Q26Realmc9GCMessageiiPc",
-            "evidence": "unknown-file"
-          },
-          {
-            "address": "0x80295728",
-            "size": 56,
-            "kind": "function",
-            "name": "_._Q26Realmc12DeviceDriver",
             "evidence": "unknown-file"
           }
         ]

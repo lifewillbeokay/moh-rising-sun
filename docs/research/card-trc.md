@@ -135,3 +135,7 @@ complete data/BSS ownership must be established before registration. The new
 state-machine fixtures provide callers and observable contracts for those
 helpers, while exact matching of the maintained TRC source remains independent
 work.
+
+The [driver/localization continuation](card-support.md) now reconstructs OpenFile,
+FindFirst/FindNext and the locale/message helpers. The interface Find helper and
+its static records remain follow-up work.
