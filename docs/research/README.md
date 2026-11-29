@@ -128,3 +128,7 @@ The [card-task and buffered-I/O batch](card-tasks.md) reconstructs 35 functions
 underneath those screens. The [TRC state-machine continuation](card-trc.md)
 adds seven larger load, save, delete, mount and space-check handlers as measured
 partials, with original/native PowerPC state-transition tests.
+
+The [card driver and localization follow-up](card-support.md) adds 21 functions
+beneath those handlers: file enumeration/opening, locale formatting, prompt options,
+reference counts and object lifecycle, with 15 exact functions and six partials.

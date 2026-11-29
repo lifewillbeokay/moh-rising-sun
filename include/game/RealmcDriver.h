@@ -137,7 +137,7 @@ class GCDriver : public DeviceDriver {
   public:
     GCDriver(const ConfigSettings *);
     virtual ~GCDriver();
-    unsigned char unknown_04[4];
+    FindInfoStruct *findInfo; // +4; current directory enumeration record.
     GcFileDescriptor files[3]; // +8
     int sectorSize; // +0x2b4
     void *config; // +0x2b8
@@ -180,6 +180,8 @@ class GCDriver : public DeviceDriver {
     int NGCSportsBioCreate(GcFileDescriptor *);
     int OpenFile(const CardID &, const FileInfo *, FileOpenMode, OpenFileDescriptor **);
     int VerifyHeaderChecksum(GcFileDescriptor *);
+    int FindFirst(const CardID &, FindInfoStruct *);
+    int FindNext();
 };
 } // namespace Realmc
 #endif

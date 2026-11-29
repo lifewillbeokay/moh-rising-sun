@@ -1,0 +1,56 @@
+{
+  "id": "locale_lifecycle",
+  "source": "src/memorycard/locale_lifecycle.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80216988",
+      "size": 80
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q26Realmc6Locale",
+      "address": "0x802edc60",
+      "size": 24,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__Q26Realmc6Locale",
+      "address": "0x80216988",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "_._Q26Realmc6Locale",
+      "address": "0x802169a4",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "locale.cpp",
+  "original_file_index": 2948,
+  "evidence": "docs/research/card-support.md"
+}

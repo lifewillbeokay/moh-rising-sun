@@ -12,6 +12,7 @@ public:
 };
 class BlockCalculatorImp : public BlockCalculator {
 public:
+    BlockCalculatorImp();
     virtual void Clear();
     virtual int GetResult();
     virtual void SetFileInfo(const CardID &, const FileInfo &);

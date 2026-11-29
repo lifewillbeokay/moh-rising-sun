@@ -107,9 +107,10 @@ from `+8`, the sector size at `+0x2b4`, the config at `+0x2b8`, the card's work 
 buffer at `+0x2c0`. A written file starts with a 4-byte size, a 32-byte title and comment, banner and icon
 images and a trailing additive checksum over the signed bytes, which `WriteHeaderData` writes. Member
 names, including those of `FileInfo` and `GcFileDescriptor`, are inferred from use; `CARDStatView` and the
-`CARDSetIcon*` macros follow the SDK's `card.h`, whose headers do not build under ProDG here. Not reconstructed:
-the constructor and destructor, `OpenFile`, `WriteFile` (two saved registers rotated), `FindFirst`, `FindNext`,
-`NGCSportsBioCreate` (register rotation only) and `VerifyHeaderChecksum`.
+`CARDSetIcon*` macros follow the SDK's `card.h`, whose headers do not build under ProDG here. The [card-task batch](research/card-tasks.md)
+maintains `WriteFile`, `NGCSportsBioCreate` and `VerifyHeaderChecksum` as measured partials.
+The [driver/localization follow-up](research/card-support.md) adds exact `FindFirst`/`FindNext`
+and partial construction, destruction and `OpenFile`.
 
 `Realmc::GCInterface` (`gc_interface.cpp`) owns the driver and a thread, `GCMCThread`, that dispatches the
 current task to its `UpdateTask*` function under `mMutex` and publishes `mTaskMsg` through `mpNewTaskMsg`. Its
@@ -122,9 +123,12 @@ reconstructed: the constructor (one extra saved register for the high half of `m
 Public calls (`public.cpp`, `RealmcPublic.h`) take `mMutex`, set up a static task and hand it to its manager's
 `StartTask`. Verified: the task's fields from `GcTask::Init` and each class's `Clear`, `TaskManager`'s stack, the file
 descriptors' `Clear` and `Init`. Inferred: member names and the `ArgsTask` and `NameTask` shapes, which stand for the
-original concrete task classes. Not reconstructed: the two wide `GetCardName`s, `EndTask` (a result register only),
-`TrcSingletonAssert` (a compare with no branch; no source form found), `TrcCardExists` and `TrcGetCardInfo` (scheduling
-of one address), the `GCMessage`, `BlockCalculator`, `DeviceDriver` and `BaseInterface` destructors, and the tables.
+original concrete task classes. The [card-task batch](research/card-tasks.md) maintains
+`EndTask`, `TrcSingletonAssert` and the public TRC card queries as measured partials.
+The [driver/localization follow-up](research/card-support.md) adds exact wide `GetCardName`
+wrappers and `GCMessage`, `BlockCalculator` and `DeviceDriver` base destructors,
+plus the partial derived `BlockCalculatorImp` destructor. `BaseInterface` destruction
+and unowned interface tables remain original dependencies.
 
 ## Realmc allocation callbacks and card tasks
 

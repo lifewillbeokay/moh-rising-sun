@@ -160,6 +160,11 @@
     "comparisons/gc_task_write.json",
     "comparisons/mc_public_card_queries.json",
     "comparisons/mc_task_end.json",
-    "comparisons/mc_task_singleton.json"
+    "comparisons/mc_task_singleton.json",
+    "comparisons/locale_string.json",
+    "comparisons/message_options.json",
+    "comparisons/gc_driver_open.json",
+    "comparisons/gc_driver_lifecycle.json",
+    "comparisons/block_calculator_destructor.json"
   ]
 }
