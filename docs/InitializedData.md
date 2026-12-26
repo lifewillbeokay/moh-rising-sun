@@ -2,8 +2,8 @@
 
 Both US discs share the DVD executable. The [progress command](Progress.md)
 counts initialized bytes in its six allocated, non-executable file sections.
-The build supplies 275,786 of 368,188 bytes from source. The remaining
-92,402 bytes come from the pinned original.
+The build supplies 277,294 of 368,188 bytes from source. The remaining
+90,894 bytes come from the pinned original.
 This measurement excludes BSS, executable sections, debug information,
 disc assets and padding between sections.
 
@@ -12,13 +12,13 @@ disc assets and padding between sections.
 | `.ctors` | 544 | 544 | 0 |
 | `.dtors` | 8 | 8 | 0 |
 | `.rodata` | 178,834 | 158,124 | 20,710 |
-| `.data` | 181,880 | 110,759 | 71,121 |
-| `.sdata` | 3,308 | 2,779 | 529 |
+| `.data` | 181,880 | 112,259 | 69,621 |
+| `.sdata` | 3,308 | 2,787 | 521 |
 | `.sdata2` | 3,614 | 3,572 | 42 |
 
 Code units already emit 139,515 initialized bytes. Their shared pools
-count once. Sixteen [data sources](../src/data/) supply another 136,271
-bytes across 1,134 objects and literal ranges. The names of
+count once. Nineteen [data sources](../src/data/) supply another 137,779
+bytes across 1,150 objects and literal ranges. The names of
 these groups describe their purpose. The historical file boundaries
 and source spelling remain unknown. AI assisted with analysis, source,
 compiler checks, tests and documentation.
@@ -49,7 +49,7 @@ stand in for either kind of relocation.
 
 Each output must match the original at its declared extent. The image
 link rejects overlap and excludes that extent from the original input.
-[A relink test](../tests/test_initialized_data.py) overwrites all 136,271
+[A relink test](../tests/test_initialized_data.py) overwrites all 137,779
 standalone bytes in a temporary copy and requires the resulting DOL
 to match the unchanged reference. Snapshot capture rechecks object
 and linked hashes, labels, relocations, linked bytes and the individual
@@ -181,6 +181,55 @@ Each active slot fills the following unused slots up to the next active
 destination. Only mono duplicates into a sixth output. The two tables
 occupy 1,512 bytes. The slot numbers alone do not establish speaker names.
 
+## Audio, controller and platform objects
+
+Thanks to [kyleckroeger](https://github.com/kyleckroeger) for identifying
+these initializers in his [whole-file reconstruction][fork]. We adapted
+16 named objects as standalone assembly. They contain no pointers and
+require no additional functions. All 1,508 bytes also match the named
+objects in `MOH3RDC.ELF` at their own addresses.
+
+| Source | Objects | Bytes | Reference units in Kyle’s fork |
+| --- | ---: | ---: | --- |
+| [Audio tables](../src/data/audio_tables.s) | 6 | 1,228 | [mtdecf.cpp][mt], [eaxadecf.cpp][xa], [sfxrevc.c][fx] |
+| [Controller input](../src/data/pad.s) | 7 | 248 | [FEngine.cpp][engine], [FEButtonMap.cpp][buttons] |
+| [Platform settings](../src/data/platform.s) | 3 | 32 | [sprite.cpp][sprite], [filedev.cpp][file], [gc_driver.cpp][card] |
+
+The [MicroTalk decoder](../src/sound/ea/mtdecf_samples.cpp) uses the low
+eight bits of its input to select one of 29 residual records. Each record
+gives the next row, the number of bits to consume and a sample value.
+The assembler expands the two prefix trees into 512 indices. The first
+four records handle extended magnitudes and zero runs. The remaining
+audio data supplies the [reflection coefficients](../src/sound/ea/mtdecf_frame.cpp),
+[EA-XA predictors](../src/sound/ea/eaxadecf_blocks.cpp) and
+[mixer allocation sizes and module strides](../src/sound/ea/sfxrevc_modules.cpp).
+
+The controller source computes [FEHashUpper](FEHash.md) from inferred
+message names. The results match every stored identifier. The original
+spelling and case remain unknown. The [input handler](../src/frontend/fengine_pads.cpp)
+checks diagonal pairs before single directions. A second input of 255
+marks a single direction. The platform objects map sprite types to
+[GX primitive selectors](../include/dolphin-sdk/dolphin/gx/GXEnum.h) and
+set the file thread stack size and card sector size to 8 KiB each.
+
+The [tests](../tests/test_derived_initializers.py) independently expand
+each prefix over all possible trailing bits, verify the coefficients and
+controller mappings, and compare the companion objects by name and size.
+The reference work uses [CC0 1.0][fork-license] and credits the earlier
+Frontline work on [mixer filters](research/frontline-mixer.md) and
+[file access](research/frontline-runtime.md).
+
+[fork]: https://github.com/kyleckroeger/moh-rising-sun-decomp/tree/0d49bf5cbf8bfd32357a7289de50552b5c204963
+[fork-license]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/LICENSE
+[mt]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/sound/ea/mtdecf.cpp
+[xa]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/sound/ea/eaxadecf.cpp
+[fx]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/sound/ea/sfxrevc.c
+[engine]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/frontend/FEngine.cpp
+[buttons]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/frontend/FEButtonMap.cpp
+[sprite]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/game/sprite.cpp
+[file]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/ea/filedev.cpp
+[card]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/memorycard/gc_driver.cpp
+
 ## Runtime state and video modes
 
 The [Newlib initializer](../src/data/reentrancy.s) follows the 32-bit
@@ -213,7 +262,7 @@ The original imports in `build/reconstruction/context.s` name
 `MOH3RDVD.ELF` and give the input file offset and length. The source
 inventory rejects overlap with six private payloads totaling 56,400
 bytes. These are the save icon, banner, two textures, font and DSP
-program. The other 36,002 bytes include unique text, tables, pointers
+program. The other 34,494 bytes include unique text, tables, pointers
 and gaps of uncertain origin. Keep original assets, text dumps and
 proprietary binaries local. All these intervals receive zero source
 credit.

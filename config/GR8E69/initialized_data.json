@@ -1164,5 +1164,27 @@
     ".rodata.pool_802bfeb0": ["0x802bfeb0", 4, null],
     ".data.impure_data": ["0x802e0888", 772],
     ".sdata._impure_ptr": ["0x8045171c", 4]
+  },
+  "audio_tables": {
+    ".data.filtersizetable": ["0x802d6488", 40],
+    ".data.filtermodsizetable": ["0x802d64b0", 40],
+    ".data._3Snd.xafilterf": ["0x802d65f8", 32],
+    ".data._3Snd.coeff_table": ["0x802d6a3c", 256],
+    ".data._3Snd.index_table": ["0x802d6b3c", 512],
+    ".data._3Snd.decode_table": ["0x802d6d3c", 348]
+  },
+  "pad": {
+    ".data.FEDirection_Message": ["0x802c16f8", 32],
+    ".data.PassWrapMode": ["0x802c1718", 20],
+    ".data._7FEngine.SysGUID": ["0x802c1738", 4],
+    ".data.ImpulseDir": ["0x802c173c", 32],
+    ".data.PadButtonHash": ["0x802c175c", 76],
+    ".data.PadButtonHeldHash": ["0x802c17a8", 8],
+    ".data.PadReleasedHash": ["0x802c17b0", 76]
+  },
+  "platform": {
+    ".data.eaglPrimType": ["0x802c1be4", 24],
+    ".sdata.ReadFileThreadStackSize": ["0x80451248", 4],
+    ".sdata._Q26Realmc8GCDriver.MEMCARD_SECTOR_SIZE": ["0x80451290", 4]
   }
 }

@@ -176,8 +176,8 @@ class NativeInitializers(unittest.TestCase):
             damaged[offset:offset + size] = bytes([0xa5]) * size
             erased += size
         self.assertEqual(len(damaged), self.path.stat().st_size)
-        self.assertEqual(erased, 136271)
-        self.assertEqual(report["source_data_bytes"], 275786)
+        self.assertEqual(erased, 137779)
+        self.assertEqual(report["source_data_bytes"], 277294)
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)
             path = work / "damaged.elf"

@@ -533,6 +533,7 @@
       "src/camera/world_to_camera.cpp": "9c8631b1a6b92af8fece7a1b109bb61c516f6bc69bd7eccee0c678bbf1b8c1c3",
       "src/camera/world_to_clip.cpp": "291ee3d9b216585f1d3a9a710fa8a283765d8f07a257d59bc0317e4ba92137e3",
       "src/crc.cpp": "6736f2715ded88eedcb87aa7eece4de1874d9c52fe091cebaeffa6d9ba67d6ac",
+      "src/data/audio_tables.s": "c548fe35994ad6b4c2604b0cfc8b610ff13cdb5c37b7ccdeb306274f75962237",
       "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
       "src/data/defaults.s": "8f315233e02b08b581931bcb8cf6341b658af278f447e57c535941336a1f5f8d",
       "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
@@ -542,6 +543,8 @@
       "src/data/lists.s": "999aa1dddcb31b76b40e41276bfdaad0f188208f573331a233912b87bc158606",
       "src/data/literals.s": "d1168fb263b1f88ed11e04d0588a2c6f5edec7f0282400dd7f6d68917203edb5",
       "src/data/mad.s": "c3008138ae1ad8c6cfb66b2788f71c7ac49915d2cf4cc8bee8ddfe78a0ab9e17",
+      "src/data/pad.s": "c071715125c7b7c1f46295975006c710501256aebf06fc9ec687e49a7d68d21a",
+      "src/data/platform.s": "d5526e30e24b7ad4a6d753465b8f77d19a5c116be8922032e4dbd284b7f31ce7",
       "src/data/pppoe.s": "13bed9733f24f10e9e5578a36466cbea9cd6c4b258147276436203c153af7ec9",
       "src/data/reentrancy.s": "a0f68c2ba3849df9562e22e82674833ecf87bc2d71a15a0b34de761991b19957",
       "src/data/routing.s": "a4fc4fd6c4889912b812f01613e65f799a5e7d195006277b8d380363c08333c6",
@@ -7114,7 +7117,7 @@
       "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
       "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
       "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
-      "config/GR8E69/initialized_data.json": "b9abb3d03e0a36310efe349e5a09bb428a49645472b886868e8b0435dcc29411",
+      "config/GR8E69/initialized_data.json": "5c83e9b209cdfa5074877badf1efa0dd6caada8d4fc0d528d61904e9538342f0",
       "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
       "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
       "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -11481,7 +11484,7 @@
     "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
     "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
     "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
-    "config/GR8E69/initialized_data.json": "b9abb3d03e0a36310efe349e5a09bb428a49645472b886868e8b0435dcc29411",
+    "config/GR8E69/initialized_data.json": "5c83e9b209cdfa5074877badf1efa0dd6caada8d4fc0d528d61904e9538342f0",
     "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
     "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
     "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -15250,6 +15253,7 @@
     "src/camera/world_to_camera.cpp": "9c8631b1a6b92af8fece7a1b109bb61c516f6bc69bd7eccee0c678bbf1b8c1c3",
     "src/camera/world_to_clip.cpp": "291ee3d9b216585f1d3a9a710fa8a283765d8f07a257d59bc0317e4ba92137e3",
     "src/crc.cpp": "6736f2715ded88eedcb87aa7eece4de1874d9c52fe091cebaeffa6d9ba67d6ac",
+    "src/data/audio_tables.s": "c548fe35994ad6b4c2604b0cfc8b610ff13cdb5c37b7ccdeb306274f75962237",
     "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
     "src/data/defaults.s": "8f315233e02b08b581931bcb8cf6341b658af278f447e57c535941336a1f5f8d",
     "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
@@ -15259,6 +15263,8 @@
     "src/data/lists.s": "999aa1dddcb31b76b40e41276bfdaad0f188208f573331a233912b87bc158606",
     "src/data/literals.s": "d1168fb263b1f88ed11e04d0588a2c6f5edec7f0282400dd7f6d68917203edb5",
     "src/data/mad.s": "c3008138ae1ad8c6cfb66b2788f71c7ac49915d2cf4cc8bee8ddfe78a0ab9e17",
+    "src/data/pad.s": "c071715125c7b7c1f46295975006c710501256aebf06fc9ec687e49a7d68d21a",
+    "src/data/platform.s": "d5526e30e24b7ad4a6d753465b8f77d19a5c116be8922032e4dbd284b7f31ce7",
     "src/data/pppoe.s": "13bed9733f24f10e9e5578a36466cbea9cd6c4b258147276436203c153af7ec9",
     "src/data/reentrancy.s": "a0f68c2ba3849df9562e22e82674833ecf87bc2d71a15a0b34de761991b19957",
     "src/data/routing.s": "a4fc4fd6c4889912b812f01613e65f799a5e7d195006277b8d380363c08333c6",
@@ -102205,11 +102211,29 @@
       "size": 780,
       "object_sha256": "dcc4daed7462063d1693488010f7560db367f9d3102afcdad113f946a2ac1156",
       "linked_sha256": "2b5f5c91e3a916195bf8f7ef19c85767b8633a45f68cbed646d65dc4e9be0b9a"
+    },
+    "audio_tables": {
+      "objects": 6,
+      "size": 1228,
+      "object_sha256": "812e58f3a3a34ec2c0e53b409bdbda633fb783affa0c67ffbe95af70a82e1084",
+      "linked_sha256": "bffadb4eb10bdaab6a07f91bfb43d6b07d5a28e6b08c976c93a7c97956be6476"
+    },
+    "pad": {
+      "objects": 7,
+      "size": 248,
+      "object_sha256": "5265d16fce90747231f1a4b822f714f6950dab3786d6791fb0fe8eb77a19a02a",
+      "linked_sha256": "75c51095a2d7396803eaff15ae40b1d8f56d3024b1dc55351e16980db70f062d"
+    },
+    "platform": {
+      "objects": 3,
+      "size": 32,
+      "object_sha256": "2c20d927eb6c9c762075e30b1a11d0bc2ae3f6eec4a09344a55cc8c6cce0fd7e",
+      "linked_sha256": "1885cecb4963227eb94ccda06bce1913a31c7135321c3cfff422c19132ef37e0"
     }
   },
   "data_bytes": {
     "total": 368188,
-    "source": 275786
+    "source": 277294
   },
   "code_map": {
     "schema_version": 1,

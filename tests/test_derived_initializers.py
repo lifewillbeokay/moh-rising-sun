@@ -21,6 +21,19 @@ def original_bytes(image, address, size):
     return image.contents(section)[start:start + size]
 
 
+class NumericDataInventory(unittest.TestCase):
+    def test_audio_pad_and_platform_objects(self):
+        # Run in public CI, where the original executables are absent.
+        config = ROOT / "config/GR8E69"
+        files = json.loads((config / "project.json").read_text())["units"]
+        rows = inventory(ROOT, [json.loads((config / name).read_text()) for name in files])
+        for group, count, size in (("audio_tables", 6, 1228), ("pad", 7, 248), ("platform", 3, 32)):
+            objects = rows[group].values()
+            self.assertEqual(len(objects), count)
+            self.assertEqual(sum(row["size"] for row in objects), size)
+            self.assertTrue(all(row["symbol"] and row["section"] in (".data", ".sdata") for row in objects))
+
+
 class DerivedInitializers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -72,6 +85,71 @@ class DerivedInitializers(unittest.TestCase):
                     self.assertEqual(set(row[row.index(255):]), {255})
                 self.assertEqual(used, set(range(limit)) if inputs <= outputs else set())
 
+    def test_microtalk_prefixes_and_residuals(self):
+        # Expand each prefix, in consumption order, over all unused high bits.
+        audio = BUILD / "audio_tables"
+        lookup = (audio / "_3Snd.index_table.bin").read_bytes()
+        records = list(struct.iter_unpack(">IIf", (audio / "_3Snd.decode_table.bin").read_bytes()))
+        self.assertEqual(len(records), 29)
+        self.assertEqual(set(lookup), set(range(29)))
+        for row in range(2):
+            escape = "1" * (7 - row)
+            leaves = {"00": (0, 0), escape + "0": (1, 0), escape + "1": (0, 0)}
+            for magnitude in range(1, 7):
+                if magnitude == 1:
+                    negative, positive = ("01", "10") if row == 0 else ("010", "011")
+                else:
+                    prefix = "1" * (magnitude - row) + "0"
+                    negative, positive = prefix + "0", prefix + "1"
+                leaves[negative] = (int(magnitude > 1), -magnitude)
+                leaves[positive] = (int(magnitude > 1), magnitude)
+            seen = set()
+            for bits, (next_row, residual) in leaves.items():
+                for window in range(int(bits[::-1], 2), 256, 1 << len(bits)):
+                    self.assertNotIn(window, seen)
+                    seen.add(window)
+                    index = lookup[256 * row + window]
+                    self.assertEqual(records[index], (next_row, len(bits), residual))
+                    if bits.startswith(escape):
+                        self.assertEqual(index, row + 2 * int(bits[-1]))
+            self.assertEqual(len(seen), 256)
+
+    def test_audio_coefficients(self):
+        audio = BUILD / "audio_tables"
+        levels = struct.unpack(">64f", (audio / "_3Snd.coeff_table.bin").read_bytes())
+        self.assertEqual((levels[0], levels[32]), (0, 0))
+        self.assertTrue(all(a < b for a, b in zip(levels[1:], levels[2:])))
+        self.assertEqual(levels[1:32], tuple(-x for x in levels[:32:-1]))
+        xa = struct.unpack(">8f", (audio / "_3Snd.xafilterf.bin").read_bytes())
+        self.assertEqual([x * 64 for x in xa], [0, 60, 115, 98, 0, 0, -52, -55])
+
+    def test_pad_messages_and_impulses(self):
+        pad = BUILD / "pad"
+
+        def message(action):
+            value = 0xffffffff
+            for c in ("Pad_" + action).upper().encode("ascii"):
+                value = (value + (value << 5) + c) & 0xffffffff
+            return value
+
+        actions = ["Accept", "Back", "Start", "LTrigger", "RTrigger"] + [f"Button{i}" for i in range(10)]
+        for table, suffix in (("PadButtonHash", ""), ("PadReleasedHash", "_Released")):
+            expected = [0] * 4 + [message(action + suffix) for action in actions]
+            self.assertEqual((pad / (table + ".bin")).read_bytes(), struct.pack(">19I", *expected))
+        held = [message(action + "_Held") for action in actions[3:5]]
+        self.assertEqual((pad / "PadButtonHeldHash.bin").read_bytes(), struct.pack(">2I", *held))
+
+        directions = ["Up", "UpRight", "Right", "DownRight", "Down", "DownLeft", "Left", "UpLeft"]
+        messages = struct.unpack(">8I", (pad / "FEDirection_Message.bin").read_bytes())
+        self.assertEqual(list(messages), [message(d) for d in directions])
+        cardinal = ["Up", "Down", "Left", "Right"]
+        impulses = list(struct.iter_unpack(">BBH", (pad / "ImpulseDir.bin").read_bytes()))
+        self.assertEqual(sorted(d for _, _, d in impulses), list(range(8)))
+        for i, (first, second, direction) in enumerate(impulses):
+            self.assertEqual(second == 255, i >= 4)
+            name = cardinal[first] + ("" if second == 255 else cardinal[second])
+            self.assertEqual(directions[direction], name)
+
     def test_video_mode_geometry_and_filter(self):
         for row in self.rows["video_modes"].values():
             mode = (BUILD / "video_modes" / (row["label"] + ".bin")).read_bytes()
@@ -97,7 +175,7 @@ class DerivedInitializers(unittest.TestCase):
     def test_independent_companion_layout(self):
         image = auxiliary("MOH3RDC.ELF")
         labels = unique_labels(image)
-        for group in ("gains", "routing", "video_modes"):
+        for group in ("gains", "routing", "video_modes", "audio_tables", "pad", "platform"):
             for row in self.rows[group].values():
                 symbol = labels[row["symbol"]]
                 self.assertEqual(symbol["size"], row["size"])
