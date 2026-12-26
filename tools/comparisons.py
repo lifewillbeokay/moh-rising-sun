@@ -147,8 +147,7 @@ def validate_inventory(units, accepted):
 def setup_objdiff(root):
     spec = read(root / "tools/toolchain.json")["objdiff"]
     binary = root / "build/tools/objdiff-cli"
-    fetch(platform_spec(spec), binary)
-    binary.chmod(0o755)
+    fetch(platform_spec(spec), binary, 0o755)
     return binary, spec
 
 

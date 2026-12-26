@@ -12,6 +12,13 @@ magazine preview with both US retail discs. It documents the unused ending,
 animation references and alarm code. The [reproduction steps](rescue-at-dawn.md#reproduce-the-checks)
 include checks for the released campaign route and asset reuse.
 
+## GameCube compiler research
+
+[Whole-file compiler findings](whole-file-compilers.md) follow up on
+[Kyle’s work in issue #143](https://github.com/lifewillbeokay/moh-rising-sun/issues/143).
+They cover global constructors, EAGL inlining, player math and the language
+of EA sound sources, with local checks against the GameCube executable.
+
 ## Future Mac port
 
 The [port proposals](mac-port.md) link [isolated GameCube behavior tests](mac-port-ai.md)

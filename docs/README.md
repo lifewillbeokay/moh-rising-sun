@@ -54,6 +54,9 @@ match and which content varies. Use [Disc 1 for local builds](Build.md#check-the
 covers the 2003 preview, surviving files, campaign route and two-disc checks
 (ending spoilers).
 
+[Kyle’s whole-file compiler findings](research/whole-file-compilers.md) explain
+how compiler settings affect startup code, EAGL, player math and EA sound.
+
 [Future Mac port](research/mac-port.md) · [AI behavior tests](research/mac-port-ai.md) · [Player reports and mission tests](research/mac-port-player-reports.md)
 
 Thanks to [kyleckroeger](https://github.com/kyleckroeger) for the

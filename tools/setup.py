@@ -4,6 +4,7 @@ import hashlib
 import json
 import platform
 import shutil
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -12,17 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "build/tools"
 
 
-def fetch(spec, output):
+def fetch(spec, output, mode=0o644):
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists() and hashlib.sha256(output.read_bytes()).hexdigest() == spec["sha256"]:
+        if output.stat().st_mode & 0o777 != mode:
+            output.chmod(mode)
         return
-    temporary = output.with_suffix(".download")
-    with urllib.request.urlopen(spec["url"], timeout=120) as response, temporary.open("wb") as stream:
-        shutil.copyfileobj(response, stream)
-    if hashlib.sha256(temporary.read_bytes()).hexdigest() != spec["sha256"]:
-        temporary.unlink()
-        raise RuntimeError(f"Checksum mismatch: {output.name}")
-    temporary.replace(output)
+    # Concurrent first-time setups must never share a partial download.
+    with tempfile.TemporaryDirectory(dir=output.parent) as folder:
+        temporary = Path(folder) / output.name
+        with urllib.request.urlopen(spec["url"], timeout=120) as response, temporary.open("wb") as stream:
+            shutil.copyfileobj(response, stream)
+        if hashlib.sha256(temporary.read_bytes()).hexdigest() != spec["sha256"]:
+            raise RuntimeError(f"Checksum mismatch: {output.name}")
+        temporary.chmod(mode)
+        temporary.replace(output)
 
 
 def host_platform():
@@ -39,17 +44,27 @@ def platform_spec(tool):
     return tool["platforms"][key]
 
 
+def install(data, path, mode=0o644):
+    """Swap in a complete tool only when it differs. Another process may be running it."""
+    if path.is_file() and path.read_bytes() == data:
+        if path.stat().st_mode & 0o777 != mode:
+            path.chmod(mode)
+        return
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        temporary = Path(folder) / path.name
+        temporary.write_bytes(data)
+        temporary.chmod(mode)
+        temporary.replace(path)
+
+
 def setup():
     lock = json.loads((ROOT / "tools/toolchain.json").read_text())
-    fetch(platform_spec(lock["dtk"]), DEST / "dtk")
-    (DEST / "dtk").chmod(0o755)
+    fetch(platform_spec(lock["dtk"]), DEST / "dtk", 0o755)
     archive = DEST / "binutils.zip"
     fetch(platform_spec(lock["binutils"]), archive)
     with zipfile.ZipFile(archive) as package:
         for name in ("powerpc-eabi-as", "powerpc-eabi-ld", "powerpc-eabi-objdump", "powerpc-eabi-readelf", "powerpc-eabi-objcopy", "powerpc-eabi-nm"):
-            path = DEST / name
-            path.write_bytes(package.read(name))
-            path.chmod(0o755)
+            install(package.read(name), DEST / name, 0o755)
     return DEST
 
 
