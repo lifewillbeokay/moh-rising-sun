@@ -93,6 +93,29 @@ cannot identify the original compiler release. See the individual notes for
 [Lua](Lua.md), [Newlib](Newlib.md), and [GCC runtime helpers](Libgcc.md) for
 library-specific flags and source provenance.
 
+See [Kyle’s whole-file compiler findings](research/whole-file-compilers.md)
+for tested examples of static initialization, inlining, floating-point
+optimization and C++ sources with a `.c` extension.
+
+## Troubleshooting ProDG
+
+The build passes include directories relative to each unit’s work folder.
+Long absolute paths can cause the SN preprocessor to return success with
+only an assembly header. If the build reports that the compiler wrote no
+code, inspect `compile.log` and `compiled.s` under
+`build/reconstruction/units/<unit>/`. The build stops before assembly
+if the file is missing or has no recognized section or symbol directive.
+
+Under wibo, the ProDG compiler and assembler occasionally stall on valid
+input. Each has a 45-second timeout and up to three attempts. The runner
+keeps all attempts in the stage’s log and clears the previous output
+before retrying. A nonzero exit stops the build immediately. CodeWarrior,
+the linker and other tools get one attempt.
+
+Setup verifies downloaded tools and replaces changed files atomically.
+Separate processes can share the installed tools. Run only one reconstruction
+per checkout at a time because each run recreates `build/reconstruction/`.
+
 ## Stack frames with unknown locals
 
 Five functions reserve stack space that the surviving instructions never
