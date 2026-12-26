@@ -9532,24 +9532,24 @@
       "tools/audit.py": "42f9dd301ef76d300f0cad2f791ddbcac862418b6532e252fc38c02d1a222245",
       "tools/baseline.py": "9705053a0b99d969062f336b609a5ea4e0e5bc354d5619ecb9be6698530b314c",
       "tools/code_map.py": "f43c2db34699f0a228b78237a02029b67b7706c7f05ce5a9884b94ae2599ee4a",
-      "tools/comparisons.py": "63bac9364580db42fd12aa6436f91bf6716fa4048bd3402dca96950fcb84828e",
+      "tools/comparisons.py": "5a1fdbcac3e9ba8bdc665122422cde0021b12e1e4b0888f701a5bb4afb3e1085",
       "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
       "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
-      "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
+      "tools/formats.py": "6417f1fac15b84fd3cac72a483bb6497ab541ff6fce918f7b8e0d69424f26f29",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
       "tools/initialized_data.py": "5ed28357065399e6a084f4dd535609ec2aa54a91e91e28d38078be05d5995123",
       "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
       "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
       "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
       "tools/progress_report.py": "68cd4deb8aa1a39daeec307d7e97b249e565b61cba441d7d9598cee6209af833",
-      "tools/project_build.py": "249e72ce91318545c084a0711c41b9773c3da517c6022da3a50b411d95959c2a",
+      "tools/project_build.py": "d94aa93857a4b2050163bcc8ef8e639d4688d5156dc92188d68bac4c1be4e625",
       "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
       "tools/runtime_c.py": "82e3c9c4824f0dfb1b879e375a84d0cf4bf8ad4848a4a72a45c0ba3c984812fc",
       "tools/sdk_build.py": "597009dcfdbc349aca812666bbb6af657cd3b82a965dd465057cd47d35efb3d9",
-      "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
-      "tools/setup_compiler.py": "4da101de7e8e2faf67f3130038312fdfa8152a6391d6b16ece437d22a93bd512",
+      "tools/setup.py": "d87b3e596b36f56bc33dce8743b4d8ebcd697628f3601c573211ba7739935abc",
+      "tools/setup_compiler.py": "223f5df8366719bb06380842156e286535119eeee4043fe28553df740bdf4c8c",
       "tools/sn_assembly.py": "9d779539dffbb00b3b5399c5ff44d4b3188671c359bccbd410887116f9b1acb7",
-      "tools/tool_runner.py": "bbbfef4ab75b86d03beea250ceeb3aafed4609bb2f0258d3db6c2ad1be9953f7",
+      "tools/tool_runner.py": "d182df953a16353a54a3fe0b7f94644163935ea3060433d0d58b279fd54d0029",
       "tools/toolchain.json": "224f4d272eaf40364a4a3d162fb9beb62a3ab398c1f9640097d91ef800316a5e"
     },
     "objdiff_version": "3.8.3",
@@ -19116,24 +19116,24 @@
     "tools/audit.py": "42f9dd301ef76d300f0cad2f791ddbcac862418b6532e252fc38c02d1a222245",
     "tools/baseline.py": "9705053a0b99d969062f336b609a5ea4e0e5bc354d5619ecb9be6698530b314c",
     "tools/code_map.py": "f43c2db34699f0a228b78237a02029b67b7706c7f05ce5a9884b94ae2599ee4a",
-    "tools/comparisons.py": "63bac9364580db42fd12aa6436f91bf6716fa4048bd3402dca96950fcb84828e",
+    "tools/comparisons.py": "5a1fdbcac3e9ba8bdc665122422cde0021b12e1e4b0888f701a5bb4afb3e1085",
     "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
     "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
-    "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
+    "tools/formats.py": "6417f1fac15b84fd3cac72a483bb6497ab541ff6fce918f7b8e0d69424f26f29",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
     "tools/initialized_data.py": "5ed28357065399e6a084f4dd535609ec2aa54a91e91e28d38078be05d5995123",
     "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
     "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
     "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
     "tools/progress_report.py": "68cd4deb8aa1a39daeec307d7e97b249e565b61cba441d7d9598cee6209af833",
-    "tools/project_build.py": "249e72ce91318545c084a0711c41b9773c3da517c6022da3a50b411d95959c2a",
+    "tools/project_build.py": "d94aa93857a4b2050163bcc8ef8e639d4688d5156dc92188d68bac4c1be4e625",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/runtime_c.py": "82e3c9c4824f0dfb1b879e375a84d0cf4bf8ad4848a4a72a45c0ba3c984812fc",
     "tools/sdk_build.py": "597009dcfdbc349aca812666bbb6af657cd3b82a965dd465057cd47d35efb3d9",
-    "tools/setup.py": "18c3852095003a94fdd8c9b154e933fee8c62cb444751900775b4bd4709347f9",
-    "tools/setup_compiler.py": "4da101de7e8e2faf67f3130038312fdfa8152a6391d6b16ece437d22a93bd512",
+    "tools/setup.py": "d87b3e596b36f56bc33dce8743b4d8ebcd697628f3601c573211ba7739935abc",
+    "tools/setup_compiler.py": "223f5df8366719bb06380842156e286535119eeee4043fe28553df740bdf4c8c",
     "tools/sn_assembly.py": "9d779539dffbb00b3b5399c5ff44d4b3188671c359bccbd410887116f9b1acb7",
-    "tools/tool_runner.py": "bbbfef4ab75b86d03beea250ceeb3aafed4609bb2f0258d3db6c2ad1be9953f7",
+    "tools/tool_runner.py": "d182df953a16353a54a3fe0b7f94644163935ea3060433d0d58b279fd54d0029",
     "tools/toolchain.json": "224f4d272eaf40364a4a3d162fb9beb62a3ab398c1f9640097d91ef800316a5e"
   },
   "units": [
@@ -66861,8 +66861,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "853b99339af5af121da70439a200547b8713490f6a919f73483a52459ef5ce64",
-      "linked_sha256": "5dbfdf3a58a51c26d1229a830961f4a1d873b8c64347ce49021972cc969276ee"
+      "object_sha256": "40cee523d503cae020c5e1200c5e9027cf4307b9d12946ea5be8ac74dcc7c8cb",
+      "linked_sha256": "5af8eba2d02480efa8adeb41fc439135d9330357b48c04b6b5028e01f799d5e3"
     },
     {
       "id": "handler_difficulty",
@@ -73688,8 +73688,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "91d24dac1e0619a85a37dd5914032e1d28d2df85af25cc9bff25bd9f77e3130a",
-      "linked_sha256": "21059d08aef25a433bd082d5cc888a418fd194a389aded9e698654d286ba4843"
+      "object_sha256": "8b7133aec5051562eb8f0619fdaac4ee8aa94c37f99ebbe813bbc9434f09aa51",
+      "linked_sha256": "053a0fe360731a3f06080ac5bc0f323739d909bdd3d2d681ef8dcfbf0ff9e086"
     },
     {
       "id": "stl_80290350",
@@ -73706,8 +73706,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "2799a89ee1f31bbad121cee2ac7e95101fb91df514ef9d5cc62b1a2c5374e7b5",
-      "linked_sha256": "42dc676e6f1136c39ffac8ce580f2f243af4abab974b451867e7ee4fceece336"
+      "object_sha256": "c775b7e8c3b2e1ef44203f6f1b48ff45d7309b4faffca69bb8a7cc6d11890263",
+      "linked_sha256": "708c4c64ddfb7a85c42d460115d03fa72010ec942912785797c55155ff781208"
     },
     {
       "id": "stl_802908b8",
@@ -73724,8 +73724,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "9767e493802c3150dd5500cc3602349995416b0bae8239875fae02abbc0d8cb4",
-      "linked_sha256": "ec6b9fc4a9d880b9944b212cbb98513ebcac6ba534b4458d436201d277893db0"
+      "object_sha256": "611c18fb4ce2db11f3911bc22a272c82ebc75f52997fa213d178cdfaa329913f",
+      "linked_sha256": "9da9144066710f65747cac14ed0dac43e454deafe65745bd00056ac9416e6aba"
     },
     {
       "id": "ai_OperationBase",
@@ -89472,8 +89472,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "3fe99c4934ee5b2a5b1dbc86062c52e4e207cd81483cbdf2405290cf4c32bc54",
-      "linked_sha256": "837e1e69068ecc8b9d7658258ca4ab74c1265f50d1c2897c2f6b3fa042f47fc6"
+      "object_sha256": "03b9e38d02db85ed9c61acbaca85b9c4d7a41c1e71110a91b57abb7edf80b09a",
+      "linked_sha256": "c37f8c7653980f0b5f85be2e1a68a0ddd1c8b2e9b4225fff6c3c6b4feb265d73"
     },
     {
       "id": "cdb_triangle_sphere",
