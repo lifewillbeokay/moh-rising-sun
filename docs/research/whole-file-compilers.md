@@ -83,6 +83,23 @@ With the fork’s C++ profile, our verifier matched all 380 code bytes and
 32 read-only data bytes. Compiling that source as C failed in the shared
 header. Our [corresponding fragment][volume] already uses a `.cpp` extension.
 
+## Why a rebuilt object can have a different hash
+
+SN puts a six-character suffix after the filename in some unnamed namespace
+symbols. Kyle [identified the suffix][process] as the compiler’s process
+number in base 62, least significant digit first. The alphabet is
+`a–z`, `A–Z`, then `0–9`. For example, `QFaaaa` decodes to 1,964.
+
+We found 14 distinct filename and suffix pairs in the original symbols
+matching `_GLOBAL_.N.<path>.cpp<suffix>`. All 12 distinct suffixes decode
+to multiples of four. This is consistent with Kyle’s explanation.
+
+In our rebuild, `skeletondata_attachpoints` and `skeletondata_cache` both
+produced different object hashes. Comparing each file with the previous
+verified build isolated the changes to these suffixes in `.strtab`, which
+is outside the loaded image. The [existing checks][namespaces] preserve
+native symbol names and still require every loaded byte to match.
+
 ## Interpreting leftover constants
 
 Kyle’s [notes on shared strings and inline methods][notes] explain why a
@@ -108,4 +125,6 @@ repository’s [progress totals][progress].
 [slib]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/config/GR8E69/sound_slib_calcvol.json
 [verifier]: ../../tools/project_build.py
 [volume]: ../../src/sound/ea/slib_calcvol.cpp
+[process]: https://github.com/kyleckroeger/moh-rising-sun-decomp/commit/66cddf745f3e50957805bba121511dcfe0bff377
+[namespaces]: ../Progress.md#sn-unnamed-namespaces
 [progress]: ../Progress.md#counting-rules
