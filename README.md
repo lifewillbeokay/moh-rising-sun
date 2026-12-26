@@ -81,6 +81,13 @@ separately. Disc-specific levels and game assets are outside the code totals.
 Yes. Run `python3 tools/progress_report.py` from the repository root to
 validate the committed snapshot and generate `build/progress/report.json`.
 
+**What survived of the cut final mission?**
+
+Both discs still contain loading art and dialogue for *Rescue at Dawn*.
+The [Mission 10 investigation](docs/research/rescue-at-dawn.md) traces
+the missing level through the menus, scripts and shipped levels, with
+checks you can run on your own discs. It contains ending spoilers.
+
 **How do I build the Mac version?**
 
 [Rising Sun Enhanced](https://github.com/lifewillbeokay/moh-rising-sun-mac-enhanced#readme)
