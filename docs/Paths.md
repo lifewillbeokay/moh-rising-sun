@@ -21,9 +21,9 @@ The manifests preserve original function symbols, addresses, sizes, bindings,
 external references and the corresponding `propdat.cpp`, `AIFilter.cpp` and
 `AISplinePath.cpp` file records. These are accepted fragments, not claims to
 complete original translation units. All five named `CAISplinePathManager`
-functions in the target inventory are covered; the separate `CAISplinePath`
-path-generation implementation remains original code. Segment evaluation and
-traversal fragments are recorded below.
+functions in the target inventory are covered. See also the separate
+[`CAISplinePath` generator](#test-spline-generation-and-closest-parameter)
+and [segment evaluation and traversal](#segment-evaluation-and-traversal).
 
 ## BPD loading and reset
 
@@ -289,7 +289,8 @@ last index retains the original behavior rather than clamping it.
 physics position. When that distance is not at or below 1.5, it attempts the
 original A-star setup, sets state to 2 on success or 1 otherwise, and resets the
 previous squared distance. On the other branch it changes only state 2 to 4.
-The navigation search/setup/update implementations remain original code.
+The [search](../src/ai/AreaSearchCompute.cpp), [setup](../src/ai/AreaPathSetup.cpp)
+and [update](../src/ai/AreaPathUpdate.cpp) routines match in separate units.
 
 ### Walking controls and shared storage
 

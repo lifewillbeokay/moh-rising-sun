@@ -428,7 +428,9 @@ need `main` in the same unit, because an unreferenced private function is not em
 
 `CMemoryCard` (a `EALA::Resource`, with the table pointer at `+4`) loads two localization files at
 construction and creates locale data from each. The small reconstructed accessors read file globals.
-The destructor, `Display` and the rest of the class remain original.
+The [destructor](../src/save/mc_dtor.cpp) frees both text databases.
+[`Display`](../src/save/mc_display_reply.cpp) forwards the message and four
+options to the memory-card popup.
 
 ## Dynamic loader initialization and lookup
 

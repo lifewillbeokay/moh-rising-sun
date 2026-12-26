@@ -101,8 +101,9 @@ double that must sit on an eight-byte boundary.
 ## Grenade responses
 
 The six units for pool management, construction, scoring, startup, tracking and
-assignment cover 12 functions and 6,008 bytes from file record 1079. The file's
-compiler-generated static initialization remains original. Names for the fields,
+assignment cover 12 functions and 6,008 bytes from file record 1079. The separate
+[static initializer](../src/startup/startup_GrenadeResponseBehavior.cpp) constructs
+the active-grenade and responding-AI lists in place. Names for the fields,
 list records and inline helpers are descriptive.
 
 - `Initialize` reserves 20 active grenades (36-byte nodes) and 15 behavior

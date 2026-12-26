@@ -25,8 +25,8 @@ covers `BeginUpdate`, including movement, mounted weapons and activation.
 
 ## Yaw and world transform
 
-- [`Yaw`](../src/player/PlayerYaw.cpp) rotates the world transform with the inline in
-  `BasisRotation.h` and adds the angle to the stored yaw.
+- [`Yaw`](../src/player/PlayerYaw.cpp) rotates the world transform with
+  [`RotateYaw`](../include/game/BasisRotation.h) and adds the angle to the stored yaw.
 - [`SetTMLocalToWorld`](../src/player/PlayerSetLocalToWorld.cpp) takes pitch and yaw from the
   matrix and rebuilds the camera matrix. It applies pitch unless path flag `0x200` is set
   without `pitchWhileMounted`. See the [Frontline follow-up](research/frontline-mid.md).

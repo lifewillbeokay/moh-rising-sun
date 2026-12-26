@@ -97,8 +97,8 @@ initializer and a 44-byte startup wrapper for each declaration, adding 3,500
 code bytes across 25 file records. Each unit also verifies its constructor
 table entry, method name, 20-byte BSS object and initial `gNumVolatiles`
 value. The field-name and size tables stay external and file-scoped.
-The original constructor at `0x801dd910` prepends the registration to
-`EAGLInternal::gpRenderMethodList`. The constructor itself remains original.
+The [constructor](../src/eagl/eagl_render_method_ctor.cpp) at `0x801dd910`
+prepends the registration to `EAGLInternal::gpRenderMethodList`.
 
 Three [render-method helpers](../src/eagl/eagl_increment_arrays.cpp) from
 `rendermethod.cpp` (record 2624) add 888 code bytes. `SetArray` forwards
@@ -637,8 +637,9 @@ Its `Update` lerps the colour from black during the first interval, holds when t
 second interval is the largest float, then lerps back. It doubles the colour, and draws a
 screen-covering quad when the result's alpha is positive, with channels clamped to 255. The unit
 compiles with `-ffast-math`, which folds subtractions and additions of the known zero red channel.
-`FadeIn` and `FadeOut` use normal blending, and `Flash` uses additive blending. The file's static
-initialization remains original.
+`FadeIn` and `FadeOut` use normal blending, and `Flash` uses additive blending.
+The [static initializer](../src/startup/startup_fader.cpp) sets the black, white
+and grey colors to full opacity.
 
 ## CStaticScreen
 

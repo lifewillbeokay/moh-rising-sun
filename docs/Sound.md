@@ -3,8 +3,9 @@
 The ambient-track and settings fragments reconstruct eight functions (536
 executable bytes) from the pinned GR8E69 executable, all from the original
 `sound.cpp` (file record 1378). Claude Code
-assisted the analysis and verification. Private `sound.cpp` storage and the private
-`err` helper stay external original context.
+assisted the analysis and verification. The private `sound.cpp` storage
+is external to these fragments. The [`err` helper](../src/sound/SoundDiagnostics.cpp)
+has an empty body in this build.
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | --- | ---: | --- |
@@ -84,10 +85,11 @@ The listener and float at `+0x0c` are not read by this function.
 The initial `SoundEntryPool` view exposed its first 32 bytes, a
 `dwi::list<SoundEntry *>`. The lifecycle work below extends that view through
 the free-entry link at `+0x12e0` and the table pointer at `+0x12e4`. The original private `s_entries` at `0x803e5874`
-is 4,840 bytes; its storage and initialization stay original context. Its
+is 4,840 bytes. The [initializer](../src/startup/startup_SoundAliasEvent.cpp)
+constructs the pool in that storage. Its
 manifest dependency is explicitly scoped to original file record 1455.
 `Clear`, `SoundEntry::SetEmitter` and `SoundSchedule::AddSounds` are now
-reconstructed separately below. Alias search has a measured partial. `GetEntries`,
+reconstructed separately below. [`SearchForAlias`](../src/sound/SoundAliasSearch.cpp) also matches. `GetEntries`,
 `GetSchedule` and `SetFields` are descriptive inline
 reconstruction helpers, not recovered original names or source boundaries.
 The iterator's postfix increment preserves the observed old-iterator copies;
