@@ -15,7 +15,8 @@ The `sys_memory.cpp` file record and its local compiler marker precede the
 `configfile.cpp` marker at `0x801a89d0`. These global functions fall within that
 adjacent-marker interval; file association is therefore inferred. Their names,
 addresses and sizes are direct symbol evidence. This is a fragment of the original
-unit; the allocator implementation remains original context.
+unit. [DWI allocation and release](../src/game/sys_memory_dwi.cpp) are
+reconstructed separately.
 
 ## Behavior and dependencies
 
@@ -34,14 +35,14 @@ is declared with two integer parameters, consistent with its calls to the local
 compiler's observed 32-bit argument bits; this does not establish portable
 behavior for every size.
 
-Both deletion operators call `DWI_free` at `0x801a8894` and ignore its result.
-That routine's observed paths return an integer status; its implementation remains
-unreconstructed. The wrappers add no null check, exception,
+Both deletion operators call [`DWI_free`](../src/game/sys_memory_dwi.cpp) at `0x801a8894` and ignore its result.
+That routine returns 1 when the small-block allocator frees the pointer and otherwise
+returns the result of `MEM_free`. The wrappers add no null check, exception,
 new-handler loop, or replacement failure behavior. `g_memLabel` remains externally
 owned data. Its declaration as a pointer to const characters reflects its use;
 the original typedef and const spelling are unknown.
 
-The [dependency scan](Dependencies.md) finds **424 distinct unfinished caller
+The initial [dependency scan](Dependencies.md) found **424 distinct unfinished caller
 ranges** across these four operators. Many container instantiations use this
 path. Reconstructing these small wrappers establishes a useful allocation
 boundary; it does not reconstruct their callers or the underlying heap.
@@ -126,7 +127,8 @@ state is static members named by the symbol table, also `-G8`. The small-data me
 inferred; the code writes `Clear`'s fields inline where the constructor calls `Clear` out of line.
 The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds the constructor
 (since matched) and exact `GetMessage` with its static object and cleanup callback.
-The file-level static initializer remains original.
+The [file-level initializer](../src/startup/startup_gc_interface.cpp) constructs
+the calculator, timer, task manager and card tasks.
 
 Public calls (`public.cpp`, `RealmcPublic.h`) take `mMutex`, set up a static task and hand it to its manager's
 `StartTask`. Verified: the task's fields from `GcTask::Init` and each class's `Clear`, `TaskManager`'s stack, the file
@@ -135,7 +137,8 @@ original concrete task classes. The [card-task notes](research/card-tasks.md) co
 `TrcSingletonAssert`, `EndTask` and public TRC card queries.
 The [driver/localization follow-up](research/card-support.md) adds exact wide `GetCardName`
 wrappers and `GCMessage`, `BlockCalculator` and `DeviceDriver` base destructors,
-plus the partial derived `BlockCalculatorImp` destructor.
+plus the first comparison of the derived
+[`BlockCalculatorImp` destructor](../src/memorycard/block_calculator_destructor.cpp), which now matches.
 The [interface lifecycle follow-up](research/card-interface-lifecycle.md) adds exact
 `BaseInterface` destruction and its complete table; unowned derived interface tables
 remain original dependencies.
@@ -145,9 +148,9 @@ remain original dependencies.
 The [card-task batch](research/card-tasks.md) reconstructs the eight Realmc
 allocation-vector setters/dispatch wrappers exactly, together with the block
 calculator and several task-completion handlers. Their private callback slots
-remain original data with scoped symbol evidence. Larger card operations are
-maintained as measured partial source; the topic document separates that source
-from linked coverage and records the isolated PowerPC checks.
+remain original data with scoped symbol evidence. The larger card operations
+now match and link. The batch notes preserve the initial partial measurements
+and isolated PowerPC checks.
 
 ## EA memory class queries
 

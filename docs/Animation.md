@@ -197,15 +197,15 @@ Freeing decrements the reference count first and clears only the buffer pointer.
 Raw-pose initialization preserves its two variable signature tables, native helper
 addresses and invalid-type diagnostic. Its map prefix is sixteen bytes; the
 function wrapper is twenty bytes, independently established by deletion. The
-interpolated raw-pose evaluator remains original context; the completed frame
-evaluator and six transformation helpers are described below.
+[interpolated evaluator](../src/eagl_anim/RawPoseEval.cpp), frame evaluator and
+six transformation helpers are covered under [raw-pose channels](#raw-pose-cyclic-and-linear-channels).
 
 ## Stateless control interfaces
 
 The stateless F3 and quaternion control fragments contribute ten functions each,
 852 and 896 code bytes respectively. Each complete native 184-byte vtable and
 8-byte conversion constant pool also matches. The F3 fast evaluator is linked from source. See [F3 sampling](#stateless-f3-sampling)
-and the [Q comparison source](#partial-stateless-quaternion-evaluators) for the remaining evaluators.
+and [stateless quaternion evaluators](#stateless-quaternion-evaluators) for the sampling code.
 A matching control fragment does not imply decoded format coverage.
 
 Both function objects occupy 24 bytes, with previous-key halfword at sixteen,
@@ -245,8 +245,7 @@ selected constant bone. This surprising target behavior is preserved and checked
 explicitly. Input key counts, cached indices and backing storage remain original
 preconditions, not a validated file format.
 
-Key-loop scheduling, the shared last-key comparison and register allocation remain
-unmatched. [Batch verification](research/shortlist-partials.md) exercises sparse
+Both evaluators match and link. [Batch verification](research/shortlist-partials.md) exercises sparse
 and dense time selection, FPS mode, cache histories, masks, constant skipping,
 shifted native entry addresses and the optional F3 call with isolated PPC checks.
 
@@ -491,7 +490,8 @@ The cyclic wrapper adds six functions and 1,460 bytes. Four evaluators agree on
 its 28-byte extent and start/end/length/child fields, forwarding through the
 established virtual interface. Time wrapping retains signed truncation and the
 original unusual below-start expression. Four independent conversion pools are
-checked; its constructor and virtual table remain original context.
+checked. The [factory](../src/eagl_anim/MemoryPoolFactory.cpp) inlines the
+constructor, which sets the type to 3. The virtual table is a separate dependency.
 
 The raw-linear wrapper adds four functions and 708 bytes. Its deleting destructor
 establishes twenty bytes, including the four-byte interpolation flag. The map has
@@ -711,7 +711,8 @@ The inline `EALA::Resource` destructor has a separate weak copy. The interface p
 release pairs refers to a distinct 36-byte pool. The external declarations use the
 original anonymous namespace labels from each file record, including the unusual
 `Message` label containing `ms_cfMaxPoseTime`. These declarations specify linker names
-only. Initialization and shutdown of the pools remain original code.
+only. The [Message pool initializer](../src/startup/startup_Message.cpp), for
+example, constructs a `PoolAllocator` in place using the file-local size.
 
 `Choreographer` maps skeleton partitions to a counted `StateIterator`, an `EALA::Task`
 to run on a message, an enable word and a blend weight. `SetState` at `0x8008055c`
@@ -884,8 +885,8 @@ The stream receives the address of the pointer slot as well as its current value
 A positive visit decision triggers start, byte transfer and finish operations on
 the padded block. The [isolated checks](../tests/test_character_and_shell.py)
 compare the call order and sizes for empty and two-record inputs, including a skipped
-pointer. The factory loader uses the [same storage view](../include/game/CharacterCollisionData.h)
-and remains a separate partial comparison. No original filename is assigned to the
+pointer. The [factory loader](../src/scene/AnimFactoryCollision.cpp) now matches
+and uses the [same storage view](../include/game/CharacterCollisionData.h). No original filename is assigned to the
 two functions at `0x80090290` and `0x80090710`.
 
 ## Input stream and class registration

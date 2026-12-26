@@ -101,8 +101,9 @@ double that must sit on an eight-byte boundary.
 ## Grenade responses
 
 The six units for pool management, construction, scoring, startup, tracking and
-assignment cover 12 functions and 6,008 bytes from file record 1079. The file's
-compiler-generated static initialization remains original. Names for the fields,
+assignment cover 12 functions and 6,008 bytes from file record 1079. The separate
+[static initializer](../src/startup/startup_GrenadeResponseBehavior.cpp) constructs
+the active-grenade and responding-AI lists in place. Names for the fields,
 list records and inline helpers are descriptive.
 
 - `Initialize` reserves 20 active grenades (36-byte nodes) and 15 behavior
@@ -397,8 +398,9 @@ script data are inferred. [`FindTacticalPoint`](research/mounted-ai.md#tactical-
 `CAITargeting`'s location targets are a global map of `_LocationTargetInfo` records, keyed by id or, for id -1, by the
 script object's address. `GetLocationTarget` returns an uninitialized record with a null object when the id is absent; that
 is the target's behavior. `SetTarget` keeps a count of targeters on each AI object and exposes it to scripts capped at 15.
-`CAIModule` is the base these modules share; only its table pointer and destructor are known, and the modules' destructors
-are declared but not reconstructed yet.
+`CAIModule` is the base these modules share; only its table pointer and [destructor](../src/ai/ModuleLifetime.cpp) are
+known. The modules' own destructors are in [CombatDtors.cpp](../src/ai/CombatDtors.cpp) and
+[MovementDtors.cpp](../src/ai/MovementDtors.cpp).
 
 ## Multiplayer bot setup
 

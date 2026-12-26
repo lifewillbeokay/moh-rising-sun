@@ -220,9 +220,9 @@ from any error-free controller with button mask `0x200`.
 
 `filedev.cpp` reads a disc file through a bounce buffer on its read thread. The request record holds the destination
 and file positions with their 32-byte aligned bounds, and a state: 1 for a short read, 2 for a misaligned head, 3 for a
-run read in place, 4 for a chunk of at most 16 KB, 5 for finished. Verified: `QEndOp` and `AyncDVDRead`. Inferred: the
-record's member names and the state meanings. Not reconstructed yet: `StartNonAlignedAyncRead`, `AyncDVDCallback`,
-`ReadFileThreadFunc`, `readfile`, `initfiledev`.
+run read in place, 4 for a chunk of at most 16 KB, 5 for finished. Verified: `QEndOp`, `AyncDVDRead`,
+`StartNonAlignedAyncRead`, `AyncDVDCallback`, `ReadFileThreadFunc`, `readfile` and `initfiledev`. Inferred: the
+record's member names and the state meanings.
 
 ## Movie subtitles
 
@@ -415,8 +415,8 @@ clears the game settings unless the game data magic is valid.
 zeroes each section first, flushes instruction and data caches, and jumps to the entry point at
 `+0x18`.
 
-Not reconstructed: `CheckForControllerReset` (function-local statics), the path `LoadModule`, and
-the two compiler-placed destructors, which are declared but emitted far from these units.
+[`CheckForControllerReset`](../src/game/moh_pad.cpp) and the [path `LoadModule`](../src/game/moh_load_module.cpp)
+now match as well.
 
 `LevelExistsOnCurrentDisc` (`drivecheck.cpp`) asks DVD for `data/%d/%d_%d/comp.viv`, and
 `GetLoadscreenId` (`LoadImage.cpp`) picks a load screen from its flags. From `Moh3.cpp`,
@@ -428,7 +428,9 @@ need `main` in the same unit, because an unreferenced private function is not em
 
 `CMemoryCard` (a `EALA::Resource`, with the table pointer at `+4`) loads two localization files at
 construction and creates locale data from each. The small reconstructed accessors read file globals.
-The destructor, `Display` and the rest of the class remain original.
+The [destructor](../src/save/mc_dtor.cpp) frees both text databases.
+[`Display`](../src/save/mc_display_reply.cpp) forwards the message and four
+options to the memory-card popup.
 
 ## Dynamic loader initialization and lookup
 

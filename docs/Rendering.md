@@ -97,8 +97,8 @@ initializer and a 44-byte startup wrapper for each declaration, adding 3,500
 code bytes across 25 file records. Each unit also verifies its constructor
 table entry, method name, 20-byte BSS object and initial `gNumVolatiles`
 value. The field-name and size tables stay external and file-scoped.
-The original constructor at `0x801dd910` prepends the registration to
-`EAGLInternal::gpRenderMethodList`. The constructor itself remains original.
+The [constructor](../src/eagl/eagl_render_method_ctor.cpp) at `0x801dd910`
+prepends the registration to `EAGLInternal::gpRenderMethodList`.
 
 Three [render-method helpers](../src/eagl/eagl_increment_arrays.cpp) from
 `rendermethod.cpp` (record 2624) add 888 code bytes. `SetArray` forwards
@@ -590,7 +590,7 @@ remain untested.
 models only the members these read (the table pointer at `+100` is not declared);
 `m_sFrameNum` is volatile because `GetVSyncs` stores and immediately reloads it.
 `CFont` keeps its `FONT` record at `+0`; `SetDepth` ignores its argument and stores 0.0.
-`CFont::GetColor` is not reconstructed.
+[`CFont::GetColor`](../src/game/font_getcolor.cpp) unpacks the font's 32-bit color, red in the high byte.
 `CSurfaceType` reads a 12-byte record table at `CDB+0x34`, guarded by the word at
 `CDB+0x20`; the record field names follow the accessors and the flags are bits 0 to 3 of
 its first halfword.
@@ -637,8 +637,9 @@ Its `Update` lerps the colour from black during the first interval, holds when t
 second interval is the largest float, then lerps back. It doubles the colour, and draws a
 screen-covering quad when the result's alpha is positive, with channels clamped to 255. The unit
 compiles with `-ffast-math`, which folds subtractions and additions of the known zero red channel.
-`FadeIn` and `FadeOut` use normal blending, and `Flash` uses additive blending. The file's static
-initialization remains original.
+`FadeIn` and `FadeOut` use normal blending, and `Flash` uses additive blending.
+The [static initializer](../src/startup/startup_fader.cpp) sets the black, white
+and grey colors to full opacity.
 
 ## CStaticScreen
 
@@ -827,7 +828,7 @@ literal bytes at `0x802bd8fc` include a double at `0x802bd908`. Separate
 zero and one literals preserve the alignment of the intervening pool.
 [PowerPC checks](../tests/test_feng_pools_and_viewport.py) exercise the
 argument order, signed conversion and model matrix writes with stubbed
-matrix and GX calls. The viewport static initializer remains open.
+matrix and GX calls. The viewport static initializers are now in [startup](Startup.md).
 
 ## EAGL font driver
 

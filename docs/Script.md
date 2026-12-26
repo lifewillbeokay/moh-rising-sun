@@ -144,9 +144,10 @@ read-only bytes** are compared separately from executable progress.
 `LS` reads the class pointer at script object `+0`, then the shared-value pointer at
 class `+0x60`. `GP` reads the native receiver at script object `+8`, or treats frame
 slot 3 as that receiver when instruction byte 0 is nonzero. Its field argument is
-unsigned byte 1. The native field getter remains original code, and the declaration's
-integer return represents the four-byte value pushed by this caller; the meanings
-and types of individual legacy fields are not established here.
+unsigned byte 1. [`GetLegacyField`](../src/triggers/TriggerClassQueries.cpp)
+passes the legacy record and field index to `LoadPropertyData`. Its integer return
+represents the four-byte value pushed by this caller. The meanings and types of
+individual legacy fields are not established here.
 
 `NEXTSTATE` confirms these additional GameCube runtime accesses. Field names in
 `ScriptRuntime.h` are descriptive reconstruction choices; original type names are
@@ -200,7 +201,7 @@ The transition follows these paths:
 
 Both code transfers use the high byte as a code-base index and the low 24 bits as a
 word offset. Message registration/removal and free-list allocation now have matching
-source as described below. Native field lookup remains original code.
+source as described below.
 
 ## Message registrations and index helpers
 
@@ -254,7 +255,8 @@ checks the allocator's return value.
 Thread lookup returns zero both for the first thread and for no match. Direct
 thread lookup has no range check. Registration index conversion recognizes only
 the `-1`/null sentinel and adds no validation for other out-of-range indices or
-unrelated pointers. Object-index conversion remains original code. These are
+unrelated pointers. [Object-index conversion](../src/script/object_access.cpp)
+handles the stack and allocator ranges separately. These are
 32-bit GameCube runtime views and contracts, not portable containers or recovered
 GameCube file layouts.
 
@@ -604,8 +606,8 @@ preconditions; no null check or saturation is added.
 `AllowFakeBullets` copies the first integer slot directly into the original
 four-byte `g_bFakeBulletsEnabled` at `0x802c47a4`, then adjusts the stack.
 It does not normalize the value to zero or one. That global remains original
-storage and earns no data credit. The timer setter remains unmatched; its
-separate experiment is not part of the accepted getter fragment.
+storage and earns no data credit. The timer setter is separate source in
+[set_grenade_timer.cpp](../src/script/set_grenade_timer.cpp).
 
 These functions were reconstructed from the pinned GameCube executable with
 Codex assistance. A local Ghidra trial helped identify the projectile helper and
@@ -618,8 +620,10 @@ profile, not proof of the historical release.
 ## Fog queries and rendering controls
 
 Six fragments reconstruct seven complete built-ins, adding **656 code bytes**.
-They were independently reconstructed from GR8E69 with Codex assistance; the
-fog setup routines were inspected as layout evidence and remain original code.
+They were independently reconstructed from GR8E69 with Codex assistance.
+[`SetFogParams`](../src/script/set_fog_params.cpp) and
+[`SetDefaultFogParams`](../src/script/set_default_fog_params.cpp) supplied
+layout evidence and now match in separate units.
 
 | Manifest | Functions (`BIFunc_` prefix omitted) | Original start | Code bytes |
 | --- | --- | --- | ---: |
@@ -1394,8 +1398,8 @@ damage directly. The result becomes zero unless it is strictly greater than the
 double constant `0.001`; the original unordered comparison also sends NaN to
 zero on this path. The result is returned as float bits at the adjusted stack
 top; PR #31's temporary-value idiom reproduces the observed store/load schedule.
-The class-mapping helper already matches; hierarchy-specific damage multiplication
-remains original context.
+Both the class-mapping helper and the [hierarchy-specific multiplier](../src/scene/HierObjectDamage.cpp)
+now match.
 
 **Literal placement.** Each of the last two functions uses an eight-byte constant
 followed by a four-byte float. The path wrapper's conversion double is at
@@ -1909,9 +1913,9 @@ compiler release.
 
 Together with the previous batch, the event fragments cover the continuous
 **2,432-byte range `[0x8011d430, 0x8011ddb0)`**, containing seventeen ordinary
-functions. The two following compiler-initialization helpers remain original
-context, as do the module/allocator storage; this is not a complete translation
-unit reconstruction.
+functions. The two following [startup functions](../src/startup/startup_bsevents.cpp)
+now match separately. The event fragments do not define the module or allocator
+storage.
 
 The 40-byte event-record view now names object/thread pointers at `+0`/`+4`, next
 at `+8`, captured handler at `+0x0c`, event number at `+0x10`, context/sender at
@@ -1998,12 +2002,13 @@ These are isolated instruction fixtures, not a game or Dolphin runtime test.
 
 The original-object baseline, complete rebuilt-image comparison, 55 regression
 tests and refreshed progress snapshot are checked separately. All 1,265 existing
-unit records retain identical object and linked-image hashes. The `bsobject.cpp`
-and `bsevents.cpp` unmatched groups now contain only their compiler-initialization
-helpers, so the generated labels change from inferred file groups to local symbols
-only. All four remaining ranges are unchanged and still receive zero credit. The static direct
-caller inventory identifies 105 other unfinished caller ranges for this batch;
-that is prioritization evidence, not additional source credit or runtime reachability.
+unit records retain identical object and linked-image hashes. At that checkpoint,
+only four compiler-initialization functions in `bsobject.cpp` and `bsevents.cpp`
+were still unmatched. Their labels
+changed from inferred file groups to local symbols. The [object](../src/startup/startup_bsobject.cpp)
+and [event](../src/startup/startup_bsevents.cpp) startup units now cover all four.
+The 105 unfinished caller ranges in the original inventory guided prioritization
+and did not establish runtime reachability.
 
 
 ## Machine startup and class database
@@ -2260,9 +2265,9 @@ The four fragments use ProDG **3.9.3** with
 allocated section matches without stripping, patching instructions or supplying
 assembly bodies. File-record scopes remain `bsfile.cpp` 1099, `bsmessage.cpp` 1124
 and `bsutil.cpp` 1136. The sole newly generated data is the verified float literal;
-all global storage and unimplemented callees remain original context. The message
-file's two compiler-initialization functions remain unmatched; finishing the send
-body does not establish a complete original translation unit.
+all global storage and unimplemented callees remained original context in that batch. The message
+file's compiler-initialization functions now match in
+[startup_bsmessage.cpp](../src/startup/startup_bsmessage.cpp). This does not establish a complete original translation unit.
 
 Isolated Unicorn PowerPC fixtures execute all six production-linked functions.
 Message fixtures use the accepted object/registration/thread index helpers, real
@@ -2287,10 +2292,10 @@ and the refreshed public snapshot provide separate byte-verification evidence.
 points, keyed by ID, and the gags, keyed by the CRC of the gag's name. A `CScriptedGag` is
 a map from action index to script object. Verified: all function bodies, and the event
 numbers 316 (no such action), 317 and 336 sent by `StartAction`. Inferred: member names,
-and the small scope object that saves and restores the allocation id. The file statics'
-initialization and the unreferenced "Trying to unregister" string are not reconstructed:
-the original's initializer registers no destructor for the two maps, while a file-scope map
-here does.
+and the small scope object that saves and restores the allocation id. The original's
+initializer registers no destructor for the two maps, while a file-scope map here would, so
+[startup_ScriptedGag.cpp](../src/startup/startup_ScriptedGag.cpp) constructs them in place.
+The unreferenced "Trying to unregister" string is not reconstructed.
 
 ## Movement, grenade selection and held items
 
