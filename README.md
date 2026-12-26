@@ -12,6 +12,11 @@
 Both discs share [the same executable](docs/initial-audit.md#disc-comparison),
 `MOH3RDVD.ELF`. We’ve reconstructed its code in C, C++ and PowerPC assembly.
 
+> **Follow [Kyle’s fork](https://github.com/kyleckroeger/moh-rising-sun-decomp) for ongoing development.**
+> Kyle is combining source fragments into whole files and unifying class definitions
+> in preparation for a native Windows port. This repository preserves the original
+> matching GameCube decompilation.
+
 [Local setup](#local-setup) · [OpenDecomp](https://opendecomp.com/lifewillbeokay/moh-rising-sun) · [Documentation](docs/README.md) · [Contributing](#contributing)
 
 ## Local setup
@@ -84,7 +89,10 @@ how to create the app from your own GameCube discs.
 
 ## Contributing
 
-**AI-assisted and pseudonymous contributions are welcome.** Read the
+For work on the shared types and whole source files, start with
+[Kyle’s fork](https://github.com/kyleckroeger/moh-rising-sun-decomp).
+
+**AI-assisted and pseudonymous contributions are welcome here.** Read the
 [contribution guide](CONTRIBUTING.md) and [open an issue](https://github.com/lifewillbeokay/moh-rising-sun/issues/new)
 to coordinate. You can help with documentation, research and tooling
 without a disc image.
