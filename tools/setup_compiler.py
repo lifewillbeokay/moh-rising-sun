@@ -17,8 +17,7 @@ def setup_compiler(version, family="ProDG"):
     archive = DEST / "compilers.zip"
     fetch(lock["archive"], archive)
     wrapper = DEST / "wibo"
-    fetch(platform_spec(lock["wibo"]), wrapper)  # macOS ARM64 runs it under Rosetta
-    wrapper.chmod(0o755)
+    fetch(platform_spec(lock["wibo"]), wrapper, 0o755)  # macOS ARM64 runs it under Rosetta
     with zipfile.ZipFile(archive) as package:
         versions = sorted({n.split("/")[1] for n in package.namelist() if n.startswith(f"{family}/") and n.count("/") >= 2})
         if version is None:
