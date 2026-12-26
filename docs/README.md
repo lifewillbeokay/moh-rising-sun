@@ -50,6 +50,10 @@ match and which content varies. Use [Disc 1 for local builds](Build.md#check-the
 
 ## Research and credits
 
+[Rescue at Dawn, the missing tenth mission](research/rescue-at-dawn.md)
+covers the 2003 preview, surviving files, campaign route and two-disc checks
+(ending spoilers).
+
 [Future Mac port](research/mac-port.md) · [AI behavior tests](research/mac-port-ai.md) · [Player reports and mission tests](research/mac-port-player-reports.md)
 
 Thanks to [kyleckroeger](https://github.com/kyleckroeger) for the

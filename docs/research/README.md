@@ -5,6 +5,13 @@ GameCube reconstruction targets. Thanks to [kyleckroeger](https://github.com/kyl
 for sharing seven investigations from a separate PS2 remake effort, following
 [issue #4](https://github.com/lifewillbeokay/moh-rising-sun/issues/4).
 
+## GameCube campaign
+
+[Rescue at Dawn](rescue-at-dawn.md) compares EA’s announcement and a 2003
+magazine preview with both US retail discs. It documents the unused ending,
+animation references and alarm code. The [reproduction steps](rescue-at-dawn.md#reproduce-the-checks)
+include checks for the released campaign route and asset reuse.
+
 ## Future Mac port
 
 The [port proposals](mac-port.md) link [isolated GameCube behavior tests](mac-port-ai.md)
