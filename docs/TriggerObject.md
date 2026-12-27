@@ -8,8 +8,8 @@ extension below. The transform and lifecycle extension adds five functions /
 716 bytes here and a 240-byte shared [FlexProp matrix getter](FlexProp.md#matrix-reconstruction).
 The startup-sizing, player-start and machine-gun-search extension adds another
 six functions / 1,004 bytes. The full trigger initializer adds 548 bytes. The proximity
-walk and messaging functions add 3,648 bytes. Original field tables, property storage and generated
-research remain outside the source credit.
+walk and messaging functions add 3,648 bytes. The [four legacy field tables](InitializedData.md#property-and-renderer-fields)
+count separately as initialized data. Property storage and generated research remain outside the source credit.
 
 ## Scoped view
 
@@ -74,7 +74,7 @@ Behavior read from the bodies:
 
 The [per-player creation helper](../src/scene/ObjCreatePlayer.cpp) now matches, and
 `InitAllTriggers` is described below. The typed accessors and their legacy-field templates
-and callbacks now have source; the original descriptor tables remain external.
+and callbacks use [separately assembled descriptors](../src/data/field_tables.s).
 
 ## Typed properties and identity queries
 
@@ -112,8 +112,7 @@ scoped `ANY_PROP` union containing the observed four-byte record pointer. The
 aggregate name comes from the symbols; its `xyz` member name is descriptive.
 The caller passes a copy of that pointer in the target's aggregate-by-value ABI.
 Other original union members remain unknown. The legacy-field extension below
-now establishes the `LegacyFieldInfo` descriptor view; its original tables remain
-external storage. ProDG's
+establishes the `LegacyFieldInfo` descriptor view. ProDG's
 four-byte `bool` result is passed and returned as observed, without adding a
 second boolean normalization step.
 
@@ -228,8 +227,9 @@ The explicit cases for 1 and 5–8 preserve the original dispatch tree without
 assigning names to those values.
 
 The four table symbols and sizes independently corroborate the descriptor stride
-and counts. They remain original data, with private references scoped to
-`propdat.cpp` file record 1204. The callbacks retain their original local binding.
+and counts. The standalone tables supply all 768 bytes. The lookup unit
+scopes private references to `propdat.cpp` file record 1204.
+The callbacks retain their original local binding.
 The template symbols are global; their manifest's file scope resolves the private
 tables and does not establish an original template translation-unit boundary.
 

@@ -2,8 +2,8 @@
 
 Both US discs share the DVD executable. The [progress command](Progress.md)
 counts initialized bytes in its six allocated, non-executable file sections.
-The build supplies 277,294 of 368,188 bytes from source. The remaining
-90,894 bytes come from the pinned original.
+The build supplies 280,354 of 368,188 bytes from source. The remaining
+87,834 bytes come from the pinned original.
 This measurement excludes BSS, executable sections, debug information,
 disc assets and padding between sections.
 
@@ -11,14 +11,14 @@ disc assets and padding between sections.
 | --- | ---: | ---: | ---: |
 | `.ctors` | 544 | 544 | 0 |
 | `.dtors` | 8 | 8 | 0 |
-| `.rodata` | 178,834 | 158,124 | 20,710 |
-| `.data` | 181,880 | 112,259 | 69,621 |
+| `.rodata` | 178,834 | 158,932 | 19,902 |
+| `.data` | 181,880 | 114,511 | 67,369 |
 | `.sdata` | 3,308 | 2,787 | 521 |
 | `.sdata2` | 3,614 | 3,572 | 42 |
 
 Code units already emit 139,515 initialized bytes. Their shared pools
-count once. Nineteen [data sources](../src/data/) supply another 137,779
-bytes across 1,150 objects and literal ranges. The names of
+count once. Twenty-one [data sources](../src/data/) supply another 140,839
+bytes across 1,211 objects and literal ranges. The names of
 these groups describe their purpose. The historical file boundaries
 and source spelling remain unknown. AI assisted with analysis, source,
 compiler checks, tests and documentation.
@@ -43,13 +43,14 @@ addressable, including those with local symbols in the original.
 The original ELF supplies verification evidence. The linker obtains
 addresses from the manifests. Script and virtual method slots require
 zero-addend `R_PPC_ADDR32` relocations to verified global functions.
-The five [Newlib pointers](#runtime-state-and-video-modes) instead require
-local object targets with specific offsets. Literal addresses cannot
-stand in for either kind of relocation.
+The five [Newlib pointers](#runtime-state-and-video-modes) require
+local object targets with specific offsets. [Field tables](#property-and-renderer-fields)
+use relocations to individual strings in verified source sections.
+All three cases require native relocations.
 
 Each output must match the original at its declared extent. The image
 link rejects overlap and excludes that extent from the original input.
-[A relink test](../tests/test_initialized_data.py) overwrites all 137,779
+[A relink test](../tests/test_initialized_data.py) overwrites all 140,839
 standalone bytes in a temporary copy and requires the resulting DOL
 to match the unchanged reference. Snapshot capture rechecks object
 and linked hashes, labels, relocations, linked bytes and the individual
@@ -130,6 +131,43 @@ Together with the [network initializer](Network.md), these four files
 supply 109 objects. Of these, 107 also match the companion layout.
 The companion collision table has 31 rows and its symbols omit
 `Aim_Response`.
+
+## Property and renderer fields
+
+Thanks to [kyleckroeger](https://github.com/kyleckroeger) for the
+[property descriptors][propdat] and [renderer declarations][eagl-fields]
+in his [CC0 reconstruction][fork-license]. The [standalone assembly](../src/data/field_tables.s)
+adapts the field declarations without importing any functions.
+
+| Family | Tables | Name pointers | Table bytes | New literal bytes |
+| --- | ---: | ---: | ---: | ---: |
+| [Legacy properties](TriggerObject.md) | 4 | 48 | 768 | 592 |
+| [EAGL renderers](Rendering.md#material-registration-and-vertex-arrays) | 25 | 346 | 1,484 | 216 |
+
+Each [property descriptor](../include/game/LegacyFieldInfo.h) stores a
+name pointer, type, byte offset and mask. The enemy and mechanic tables
+share the names `HitPoints`, `DumpCount` and `Dump`. The last of these
+selects offset 144 in the enemy record and 116 in the mechanic record.
+Each renderer has one name per [field size](../src/data/eagl.s) and a
+final null word. Equal strings in different renderer pools keep their
+distinct addresses.
+
+The linker resolves 394 zero-addend `R_PPC_ADDR32` relocations to 391
+distinct string starts. The [32 new literal runs](../src/data/field_literals.s)
+provide 74 of those strings. The remaining 317 already belong to the
+[common pools](../src/data/literals.s) and [trigger accessors](../src/triggers/TriggerIdentity.cpp).
+An alias such as `pool_802b8898_Parameters` selects a unique identifier
+in a verified pool. The build derives the offset from the assembled
+strings and checks the resulting address against the original slot.
+
+The [companion test](../tests/test_field_tables.py) locates one unique
+literal run per family in `MOH3RDC.ELF`. It uses the two displacements
+to relocate the same object and verifies each target string. All 394
+pointers move and all 2,252 table bytes match at their new locations.
+Only the shared DVD executable contributes to the totals above.
+
+[propdat]: https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/bpd/propdat.cpp
+[eagl-fields]: https://github.com/kyleckroeger/moh-rising-sun-decomp/tree/0d49bf5cbf8bfd32357a7289de50552b5c204963/src/eagl
 
 ## MAD video decoder
 
@@ -262,7 +300,7 @@ The original imports in `build/reconstruction/context.s` name
 `MOH3RDVD.ELF` and give the input file offset and length. The source
 inventory rejects overlap with six private payloads totaling 56,400
 bytes. These are the save icon, banner, two textures, font and DSP
-program. The other 34,494 bytes include unique text, tables, pointers
+program. The other 31,434 bytes include unique text, tables, pointers
 and gaps of uncertain origin. Keep original assets, text dumps and
 proprietary binaries local. All these intervals receive zero source
 credit.

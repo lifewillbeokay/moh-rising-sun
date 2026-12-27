@@ -537,6 +537,8 @@
       "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
       "src/data/defaults.s": "8f315233e02b08b581931bcb8cf6341b658af278f447e57c535941336a1f5f8d",
       "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
+      "src/data/field_literals.s": "2d8fcaa6f2eef5f8a5639d87617098c49be6889b8193c2c6d404dbfec8be7e3b",
+      "src/data/field_tables.s": "ee23e7c7e26d2313bb7d77c233c371f2859642c3f80f035e56b108739b20e935",
       "src/data/gains.s": "8a9f424b5fbc2b9edd80f2896d1c351cd8b7cd838abdbcf2ca3c9f6975cf44b7",
       "src/data/gameplay.s": "7b08d407470667b69c3f0b2215a2a6b799239ed64ca88109e11adc64d093c73f",
       "src/data/hud.s": "766d8200e01b5351d668505732644b7e8d6d838ce4803e0971ad619628c01d0b",
@@ -7117,7 +7119,7 @@
       "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
       "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
       "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
-      "config/GR8E69/initialized_data.json": "5c83e9b209cdfa5074877badf1efa0dd6caada8d4fc0d528d61904e9538342f0",
+      "config/GR8E69/initialized_data.json": "7a2ee83ce46dfc0e140e4183efbd17402418d3e4359fee5072d7d97122920ff8",
       "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
       "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
       "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -9540,7 +9542,7 @@
       "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
       "tools/formats.py": "6417f1fac15b84fd3cac72a483bb6497ab541ff6fce918f7b8e0d69424f26f29",
       "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
-      "tools/initialized_data.py": "5ed28357065399e6a084f4dd535609ec2aa54a91e91e28d38078be05d5995123",
+      "tools/initialized_data.py": "1bffc39ad08cb20ef6a3cba44a8eb5b8696187badb470795996849c4735b0341",
       "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
       "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
       "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
@@ -11484,7 +11486,7 @@
     "config/GR8E69/hud_update.json": "d27f4b4f31b44a3c72cf613683ed58b7068d4ba1c4f83a6f50716109acbae289",
     "config/GR8E69/idebug_msg.json": "16c0dcce743bd3b126556004c13231aa6e0843c77c928bdc22771526826b83ed",
     "config/GR8E69/impact_dtor.json": "71d65f0b44b5d5035f81a8582116a03ffef5a17517ee872fba8aff2fcc0b4409",
-    "config/GR8E69/initialized_data.json": "5c83e9b209cdfa5074877badf1efa0dd6caada8d4fc0d528d61904e9538342f0",
+    "config/GR8E69/initialized_data.json": "7a2ee83ce46dfc0e140e4183efbd17402418d3e4359fee5072d7d97122920ff8",
     "config/GR8E69/input_any_device.json": "d846dbcba65f4d6bf6f953a8740bdb25dcffefb944d7d84607a28588928be392",
     "config/GR8E69/input_check_controllers.json": "42f16806beb028802990a878f626eda4600ba59f9d55a5b077c933db9761d7f3",
     "config/GR8E69/input_init.json": "b6f5dc06d034cbacefd3e7578633720cbbe556f37fd31b197115ed2905dab52e",
@@ -15257,6 +15259,8 @@
     "src/data/constants.s": "0940bd4f49804f5d7ced3dec17355b1b6cdbde8c8cc62ce0db0a90cfee731e46",
     "src/data/defaults.s": "8f315233e02b08b581931bcb8cf6341b658af278f447e57c535941336a1f5f8d",
     "src/data/eagl.s": "2b16441a2d9f13392bbb5837a1a0b6db4a06e39c207b288f8c2ac4acd9021aa5",
+    "src/data/field_literals.s": "2d8fcaa6f2eef5f8a5639d87617098c49be6889b8193c2c6d404dbfec8be7e3b",
+    "src/data/field_tables.s": "ee23e7c7e26d2313bb7d77c233c371f2859642c3f80f035e56b108739b20e935",
     "src/data/gains.s": "8a9f424b5fbc2b9edd80f2896d1c351cd8b7cd838abdbcf2ca3c9f6975cf44b7",
     "src/data/gameplay.s": "7b08d407470667b69c3f0b2215a2a6b799239ed64ca88109e11adc64d093c73f",
     "src/data/hud.s": "766d8200e01b5351d668505732644b7e8d6d838ce4803e0971ad619628c01d0b",
@@ -19127,7 +19131,7 @@
     "tools/dependencies.py": "10bada4de0857c08b15263b496e49db7a27d3045dc79f2b9f845fbf1a28d7b07",
     "tools/formats.py": "6417f1fac15b84fd3cac72a483bb6497ab541ff6fce918f7b8e0d69424f26f29",
     "tools/import_disc.py": "c4adacc1b86bf05f5fed84a3101c04a6815c5cba449883a9b555114b140b541c",
-    "tools/initialized_data.py": "5ed28357065399e6a084f4dd535609ec2aa54a91e91e28d38078be05d5995123",
+    "tools/initialized_data.py": "1bffc39ad08cb20ef6a3cba44a8eb5b8696187badb470795996849c4735b0341",
     "tools/libgcc_gpr.py": "7357a071b239c7af73deabb8b87e4e8218d2911c7d9e3a27560acc8cc5be7153",
     "tools/matching_lab.py": "ecd73eaf7fdd90b572a24147f189fe151a1edcfa05a14b90fb14449c2f495240",
     "tools/native_assembly.py": "6054b67ef1bcf0b62582da7d916b620b508770450fd136c1f5f30effc2198eb5",
@@ -102229,11 +102233,23 @@
       "size": 32,
       "object_sha256": "2c20d927eb6c9c762075e30b1a11d0bc2ae3f6eec4a09344a55cc8c6cce0fd7e",
       "linked_sha256": "1885cecb4963227eb94ccda06bce1913a31c7135321c3cfff422c19132ef37e0"
+    },
+    "field_literals": {
+      "objects": 32,
+      "size": 808,
+      "object_sha256": "087f976be7b9172cf65593ebae40502771243c576fd1341fafa85173e1debc29",
+      "linked_sha256": "97d0ccea7091f80ee6b8f588f4f3dbacff68fe4183096fb8f0802aeac1787d13"
+    },
+    "field_tables": {
+      "objects": 29,
+      "size": 2252,
+      "object_sha256": "b54f1e3af98d6e32b98897b2e1ea17ae3f3f0cfd046da65bcb6a61e52c97d4c1",
+      "linked_sha256": "eac25af8cbbf49623348e36cb83c42d47b91896d640d42a58b66480c4ed0c177"
     }
   },
   "data_bytes": {
     "total": 368188,
-    "source": 277294
+    "source": 280354
   },
   "code_map": {
     "schema_version": 1,
