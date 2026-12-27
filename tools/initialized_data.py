@@ -1,7 +1,7 @@
 """Assemble reviewed GR8E69 data objects independently of the code units.
 
-The original supplies comparison evidence only. Placement comes from the data
-manifest, and function pointers resolve through the verified code manifests.
+The original supplies comparison evidence only. Placement comes from the
+manifests. Field pointers resolve to identifiers in source-built sections.
 """
 import json
 import re
@@ -132,12 +132,79 @@ def check_sections(image, rows, linked):
             raise ValueError(f"Data object extent, flags or symbol differs: {section['name']}")
 
 
-def dependencies(obj, rows, functions):
+def literal_offsets(raw):
+    """Walk complete aligned strings, rejecting unidentified words and fill."""
+    literals = []
+    pos = 0
+    while pos < len(raw):
+        end = raw.find(b"\0", pos)
+        if end <= pos or not re.fullmatch(rb"[\t\n\r -~]+", raw[pos:end]):
+            raise ValueError("Invalid literal in read-only pool")
+        literals.append((pos, raw[pos:end].decode("ascii")))
+        pos = (end + 4) & ~3
+        if pos > len(raw) or any(raw[end:pos]):
+            raise ValueError("Nonzero literal padding")
+    return literals
+
+
+def field_identifiers(units, directory, pools):
+    """Name unique string starts within each verified pool, never suffixes."""
+    targets = {}
+    for prefix, base, literals in pools:
+        for offset, text in literals:
+            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", text):
+                name = prefix + "_" + text
+                targets[name] = None if name in targets else base + offset
+
+    # These three strings already belong to a verified code unit. Use its
+    # manifest for placement and its linked sections for the spelling.
+    unit, = [u for u in units if u["id"] == "trigger_identity"]
+    image = Elf32((directory / "units/trigger_identity/compiled.elf").read_bytes())
+    for suffix, text in (("binding_name", "eRuntimeBinding"), ("child_type", "ChildType"), ("id_name", "ID")):
+        name = ".rodata." + suffix
+        row, = [s for s in unit["sections"] if s["name"] == name]
+        section, = [s for s in image.sections if s["name"] == name]
+        address = int(row["address"], 16)
+        if (row.get("target_name") != ".rodata" or row.get("shared_from") or address % 4 or
+                section["address"] != address or section["size"] != row["size"] or
+                literal_offsets(image.contents(section)) != [(0, text)]):
+            raise ValueError("Invalid trigger field identifier")
+        targets["trigger_" + text] = address
+    return {name: address for name, address in targets.items() if address is not None}
+
+
+def field_slots(rows, eagl, original):
+    """Reference words for comparison only. The linker uses field_identifiers."""
+    counts = {".data.s_coreFields": 25, ".data.s_mechanicFields": 3,
+              ".data.s_enemyFields": 19, ".data.s_powerupFields": 1}
+    widths = {name.replace("_FieldSizes", "_FieldNames"): row["size"] for name, row in eagl.items()
+              if name.endswith("_FieldSizes")}
+    if set(rows) != counts.keys() | widths.keys():
+        raise ValueError("Incomplete field table inventory")
+    data, = [s for s in original.sections if s["name"] == ".data"]
+    raw = original.contents(data)
+    slots = {}
+    for name, row in rows.items():
+        # One pointer per LegacyFieldInfo, or one per width followed by NULL.
+        if name in counts:
+            stride, length, trailer = 16, 16 * counts[name], 0
+        else:
+            stride, length, trailer = 4, widths[name], 4
+        if row["size"] != length + trailer or length % 4 or row["symbol"] != row["label"]:
+            raise ValueError(f"Unexpected field table layout: {name}")
+        start = row["address"] - data["address"]
+        for offset in range(0, length, stride):
+            slots[name, offset] = struct.unpack_from(">I", raw, start + offset)[0]
+    return slots
+
+
+def dependencies(obj, rows, functions, *, fields=(), identifiers=None):
     """Require one native ADDR32 relocation per reviewed pointer slot."""
     check_sections(obj, rows, False)
     symbols = list(obj.symbols())
     targets = {}
     slots = set()
+    field_pointers = dict(fields)
     local = {}
     for name, row in rows.items():
         if name.startswith(".data._vt."):
@@ -160,6 +227,8 @@ def dependencies(obj, rows, functions):
             raise ValueError("Unexpected data relocation table")
         owner = obj.sections[section["info"]]
         raw = obj.contents(owner)
+        if owner["name"].endswith("_FieldNames") and raw[-4:] != bytes(4):
+            raise ValueError("Missing field table terminator")
         for offset, info, addend in struct.iter_unpack(">IIi", obj.contents(section)):
             slot = owner["name"], offset
             if (info & 255 != 1 or info >> 8 >= len(symbols)
@@ -173,6 +242,14 @@ def dependencies(obj, rows, functions):
                         or obj.sections[sym["section"]]["name"] != target):
                     raise ValueError("Invalid Newlib state pointer relocation")
                 continue
+            if slot in field_pointers:
+                expected = field_pointers.pop(slot)
+                name = sym["name"]
+                if (addend or sym["section"] or sym["binding"] != 1 or sym["type"] != 0 or
+                        not identifiers or identifiers.get(name) != expected):
+                    raise ValueError(f"Invalid field pointer relocation: {name}")
+                targets[name] = identifiers[name]
+                continue
             if slot not in slots or addend:
                 raise ValueError("Invalid data pointer relocation")
             slots.remove(slot)
@@ -181,13 +258,15 @@ def dependencies(obj, rows, functions):
                     or not re.fullmatch(r"[A-Za-z_.$][A-Za-z0-9_.$]*", name)):
                 raise ValueError(f"Unverified function pointer: {name}")
             targets[name] = functions[name]
-    if slots or local or set(targets) != {s["name"] for s in symbols if s["name"] and not s["section"]}:
+    undefined = {s["name"] for s in symbols if s["name"] and not s["section"]}
+    if slots or local or field_pointers or set(targets) != undefined:
         raise ValueError("Missing data relocation or extra dependency")
     return targets
 
 
 def verify(original, linked, rows, symbols):
     check_sections(linked, rows, True)
+    pools = []
     sections = {s["name"]: s for s in original.sections}
     for s in linked.sections:
         if s["name"] not in rows:
@@ -206,19 +285,11 @@ def verify(original, linked, rows, symbols):
             if overlaps:
                 raise ValueError("Unnamed data overlaps an original object")
             if row["section"] == ".rodata":
-                # No unidentified words may be included as part of a literal pool.
-                raw = linked.contents(s)
-                pos = 0
-                while pos < len(raw):
-                    end = raw.find(b"\0", pos)
-                    if end <= pos or not re.fullmatch(rb"[\t\n\r -~]+", raw[pos:end]):
-                        raise ValueError("Invalid literal in read-only pool")
-                    pos = (end + 4) & ~3
-                    if any(raw[end:pos]):
-                        raise ValueError("Nonzero literal padding")
+                pools.append((row["label"], start, literal_offsets(linked.contents(s))))
         elif (len(overlaps) != 1 or overlaps[0]["type"] != 1 or overlaps[0]["name"] != row["symbol"]
               or overlaps[0]["address"] != start or overlaps[0]["size"] != size):
             raise ValueError(f"Original data symbol differs: {s['name']}")
+    return pools
 
 
 def data_units(root, original, units, directory, tools=None):
@@ -234,14 +305,21 @@ def data_units(root, original, units, directory, tools=None):
         if symbol["size"] and symbol["section"] in symbols:
             symbols[symbol["section"]].append(symbol)
     receipts, blobs = {}, []
-    for key, rows in definitions.items():
+    # Resolve the field tables only after their source pools pass verification.
+    pools = []
+    for key in sorted(definitions, key=lambda name: name == "field_tables"):
+        rows = definitions[key]
         work = directory / "data" / key
         if tools:
             work.mkdir(parents=True, exist_ok=True)
             source = root / "src/data" / (key + ".s")
             run([tools / "powerpc-eabi-as", source, "-o", "compiled.o"], work, work / "assemble.log")
         obj = Elf32((work / "compiled.o").read_bytes())
-        targets = dependencies(obj, rows, functions)
+        if key == "field_tables":
+            targets = dependencies(obj, rows, functions, fields=field_slots(rows, definitions["eagl"], original),
+                                   identifiers=field_identifiers(units, directory, pools))
+        else:
+            targets = dependencies(obj, rows, functions)
         if tools:
             script = [f"{name} = {addr:#x};" for name, addr in sorted(targets.items())]
             script.append("SECTIONS {")
@@ -251,7 +329,9 @@ def data_units(root, original, units, directory, tools=None):
             run([tools / "powerpc-eabi-ld", "-T", "data.ld", "compiled.o", "-o", "compiled.elf"],
                 work, work / "link.log")
         linked = Elf32((work / "compiled.elf").read_bytes())
-        verify(original, linked, rows, symbols)
+        verified_pools = verify(original, linked, rows, symbols)
+        if key in ("literals", "field_literals"):
+            pools.extend(verified_pools)
         for s in linked.sections:
             if s["name"] not in rows:
                 continue

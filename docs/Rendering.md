@@ -96,7 +96,8 @@ single-draw renderers each declare a global `RenderMethod`. ProDG emits a 96-byt
 initializer and a 44-byte startup wrapper for each declaration, adding 3,500
 code bytes across 25 file records. Each unit also verifies its constructor
 table entry, method name, 20-byte BSS object and initial `gNumVolatiles`
-value. The field-name and size tables stay external and file-scoped.
+value. The [field names and sizes](InitializedData.md#property-and-renderer-fields)
+are assembled separately. References retain their original file scope.
 The [constructor](../src/eagl/eagl_render_method_ctor.cpp) at `0x801dd910`
 prepends the registration to `EAGLInternal::gpRenderMethodList`.
 

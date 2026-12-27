@@ -23,6 +23,7 @@ reference's material.
 
 | Material | Applicable notices and provenance |
 | --- | --- |
+| Property descriptors and renderer field names in `src/data/` | [Kyle’s CC0 reconstruction](https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/LICENSE), [pinned sources and adaptations](InitializedData.md#property-and-renderer-fields) |
 | Audio, controller and platform tables in `src/data/` | [Kyle’s CC0 reconstruction](https://github.com/kyleckroeger/moh-rising-sun-decomp/blob/0d49bf5cbf8bfd32357a7289de50552b5c204963/LICENSE), [pinned source files, adaptations and Frontline credits](InitializedData.md#audio-controller-and-platform-objects) |
 | Lua 4.0.1 in `src/lua/` | [Lua copyright and permission notice](../src/lua/COPYRIGHT); [integration details](Lua.md) |
 | Newlib sources and headers | [COPYING.NEWLIB](../src/newlib/COPYING.NEWLIB), per-file notices and [NOTICE](../src/newlib/NOTICE); [SN-derived fragments](../src/newlib/NOTICE.SN) retain their own notices |
